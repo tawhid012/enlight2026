@@ -270,7 +270,7 @@ export async function submitPublicScholarshipApplication(input: {
   whatsapp_number: string;
   guardian_email?: string;
   address?: string;
-  upi_transaction_ref: string;
+  upi_transaction_ref?: string;
   payment_screenshot_url: string;
   guardian_consent: boolean;
   is_walk_in?: boolean;
@@ -321,7 +321,7 @@ export async function submitPublicScholarshipApplication(input: {
       whatsapp_number: input.whatsapp_number,
       guardian_email: input.guardian_email || null,
       address: input.address || null,
-      upi_transaction_ref: input.upi_transaction_ref,
+      upi_transaction_ref: input.upi_transaction_ref || "",
       payment_screenshot_url: input.payment_screenshot_url,
       payment_status: "pending_verification",
       payment_verified_by: null,
@@ -372,7 +372,7 @@ export async function submitPublicScholarshipApplication(input: {
       whatsapp_number: input.whatsapp_number,
       guardian_email: input.guardian_email || null,
       address: input.address || null,
-      upi_transaction_ref: input.upi_transaction_ref,
+      upi_transaction_ref: input.upi_transaction_ref || "",
       payment_screenshot_url: input.payment_screenshot_url,
       payment_status: "pending_verification",
       guardian_consent: input.guardian_consent,

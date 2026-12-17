@@ -63,8 +63,9 @@ export const scholarshipApplicationSchema = z.object({
   upi_transaction_ref: z
     .string()
     .trim()
-    .min(4, "UPI transaction reference / UTR is required")
-    .max(80),
+    .max(80)
+    .optional()
+    .or(z.literal("")),
   payment_screenshot_url: z
     .string()
     .trim()

@@ -121,7 +121,6 @@ test.describe("Enlight 2.0 - Public Website, Classes VI-XII & Scholarship UPI", 
     await page.fill("#sch_guardian_name", "Dipak Roy");
     await page.fill("#sch_guardian_phone", "9876501234");
     await page.fill("#sch_whatsapp_number", "9876501234");
-    await page.fill("#sch_upi_ref", "601234567890");
 
     await page.setInputFiles("#sch_proof_upload", {
       name: "upi-proof.png",
@@ -154,7 +153,6 @@ test.describe("Enlight 2.0 - Admin Workflows, Admit Card & Senior Secondary Stre
     await page.getByRole("button", { name: "Scholarship", exact: true }).click();
     await page.getByRole("button", { name: "Applications" }).click();
     await expect(page.locator("table")).toContainText("Ananya Roy");
-    await expect(page.locator("table")).toContainText("601234567890");
 
     await page.getByRole("button", { name: "Approve & Issue Admit Card" }).first().click();
     await expect(page.getByRole("status")).toContainText("ENL-AC-");

@@ -110,7 +110,7 @@ export async function generateScholarshipAdmitCardPdf(params: {
   drawField("WHATSAPP / CONTACT", application.whatsapp_number || application.guardian_phone, 320, y - 104);
   drawField(
     "REGISTRATION FEE STATUS",
-    `VERIFIED (Rs. ${rupeesFromPaise(exam.registration_fee_paise)}) | Ref: ${application.upi_transaction_ref}`,
+    `VERIFIED (Rs. ${rupeesFromPaise(exam.registration_fee_paise)}) | Ref: ${application.upi_transaction_ref || "Screenshot Verified"}`,
     64,
     y - 142
   );

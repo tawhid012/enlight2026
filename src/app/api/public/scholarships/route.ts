@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
       whatsapp_number: parsed.data.whatsapp_number,
       guardian_email: parsed.data.guardian_email || undefined,
       address: parsed.data.address || undefined,
-      upi_transaction_ref: parsed.data.upi_transaction_ref,
+      upi_transaction_ref: parsed.data.upi_transaction_ref || "",
       payment_screenshot_url: parsed.data.payment_screenshot_url,
       guardian_consent: parsed.data.guardian_consent,
     });

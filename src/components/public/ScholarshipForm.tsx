@@ -172,12 +172,14 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
               <dt className="text-ink-secondary">Examination</dt>
               <dd className="font-semibold text-navy mt-0.5">{selectedExam?.title}</dd>
             </div>
-            <div>
-              <dt className="text-ink-secondary">UPI Transaction Ref</dt>
-              <dd className="font-mono font-semibold text-navy mt-0.5">
-                {form.upi_transaction_ref}
-              </dd>
-            </div>
+            {form.upi_transaction_ref && (
+              <div>
+                <dt className="text-ink-secondary">UPI Transaction Ref</dt>
+                <dd className="font-mono font-semibold text-navy mt-0.5">
+                  {form.upi_transaction_ref}
+                </dd>
+              </div>
+            )}
             <div>
               <dt className="text-ink-secondary">WhatsApp for Admit Card</dt>
               <dd className="font-semibold text-navy mt-0.5">{form.whatsapp_number}</dd>
@@ -543,12 +545,12 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             <div className="pt-4 border-t border-surface-border grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="sch_upi_ref" className="block text-sm font-medium text-ink-primary mb-1.5">
-                  UPI Transaction Reference / UTR <span className="text-red-600">*</span>
+                  UPI Transaction Reference / UTR{" "}
+                  <span className="text-ink-secondary font-normal">(Optional)</span>
                 </label>
                 <input
                   id="sch_upi_ref"
                   type="text"
-                  required
                   placeholder="e.g., 601234567890"
                   value={form.upi_transaction_ref}
                   onChange={(e) =>
