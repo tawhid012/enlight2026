@@ -1,9 +1,14 @@
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
+  const hasPublic = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
       !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project-ref")
   );
+  if (!hasPublic) return false;
+  if (typeof window === "undefined") {
+    return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  }
+  return true;
 }
 
 export function isLocalTestMode(): boolean {
