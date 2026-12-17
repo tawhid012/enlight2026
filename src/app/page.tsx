@@ -107,17 +107,17 @@ export default async function HomePage() {
                 {content.hero.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
                 <Link
                   href="/admissions"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-royal hover:bg-navy text-white text-sm font-heading font-bold shadow-md transition-colors duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-royal hover:bg-navy text-white text-sm font-heading font-bold shadow-md transition-colors duration-200"
                 >
                   <span>Enroll Now</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/academics"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-surface-border bg-white hover:bg-surface-soft text-navy text-sm font-heading font-semibold transition-colors duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-surface-border bg-white hover:bg-surface-soft text-navy text-sm font-heading font-semibold transition-colors duration-200"
                 >
                   <span>Explore Programmes</span>
                 </Link>
@@ -141,15 +141,15 @@ export default async function HomePage() {
 
             {/* Right Side: Custom Branded Graphic Composition */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md sm:max-w-lg py-6 px-4">
+              <div className="relative w-full max-w-md sm:max-w-lg py-10 sm:py-8 px-2 sm:px-4">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
+                  className="absolute inset-x-4 inset-y-8 sm:inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
                 />
 
-                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white p-8 sm:p-10 shadow-xl border-4 border-white">
+                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-6 py-10 sm:p-10 shadow-xl border-4 border-white">
                   <div className="flex flex-col items-center text-center">
-                    <div className="w-20 h-20 rounded-full bg-white p-1.5 shadow-md mb-4 flex items-center justify-center">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 shadow-md mb-3.5 sm:mb-4 flex items-center justify-center">
                       <Image
                         src={institution.logo_url || "/images/enlight-logo.png"}
                         alt={`${institution.institution_name} Crest`}
@@ -174,7 +174,7 @@ export default async function HomePage() {
                         <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold">
                           Morning
                         </span>
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-white whitespace-nowrap">
                           7:00 – 9:00 AM
                         </span>
                       </div>
@@ -182,7 +182,7 @@ export default async function HomePage() {
                         <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold">
                           Evening
                         </span>
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-white whitespace-nowrap">
                           3:00 – 5:00 PM
                         </span>
                       </div>
@@ -193,19 +193,19 @@ export default async function HomePage() {
                 {activeExam?.status === "registration_open" && (
                   <Link
                     href="/scholarship"
-                    className="absolute top-2 right-0 sm:-right-2 bg-white border-2 border-navy rounded-xl px-4 py-2.5 shadow-lg hover:-translate-y-0.5 transition-transform"
+                    className="absolute top-0 right-1 sm:-right-2 bg-white border-2 border-navy rounded-xl px-3.5 py-2 shadow-lg hover:-translate-y-0.5 transition-transform"
                   >
                     <span className="block text-[10px] font-heading font-bold uppercase tracking-wider text-royal">
                       Flagship Exam
                     </span>
-                    <span className="block font-heading font-extrabold text-sm text-navy">
+                    <span className="block font-heading font-extrabold text-xs sm:text-sm text-navy">
                       {activeExam.title}
                     </span>
                   </Link>
                 )}
 
-                <div className="absolute bottom-2 left-2 sm:left-0 bg-navy text-white border-2 border-white rounded-full px-4 py-2 shadow-lg flex items-center gap-2 text-xs font-heading font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-enlight-gold" />
+                <div className="absolute bottom-0 left-2 sm:left-0 bg-navy text-white border-2 border-white rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-lg flex items-center gap-2 text-xs font-heading font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-enlight-gold shrink-0" />
                   <span>CBSE &amp; ASSEB Focused</span>
                 </div>
               </div>
@@ -487,14 +487,14 @@ export default async function HomePage() {
                   key={batch.id}
                   className="bg-white rounded-2xl border border-surface-border shadow-md overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="bg-gradient-to-r from-navy to-royal px-6 py-4 flex items-center justify-between text-white">
-                    <div className="flex items-center gap-2.5">
+                  <div className="bg-gradient-to-r from-navy to-royal px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-white">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <Clock className="w-5 h-5 text-enlight-gold shrink-0" />
-                      <h3 className="font-heading font-bold text-base">
+                      <h3 className="font-heading font-bold text-sm sm:text-base truncate">
                         {batch.name}
                       </h3>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-enlight-gold text-[11px] font-heading font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-enlight-gold text-[11px] font-heading font-bold whitespace-nowrap shrink-0">
                       {prog?.class_label || "Classes VI–X"}
                     </span>
                   </div>

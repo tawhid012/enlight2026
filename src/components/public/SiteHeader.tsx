@@ -98,7 +98,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
           </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1.5">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((link) => {
             const active =
               link.href === "/"
@@ -108,7 +108,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3.5 py-2 rounded-full text-sm font-heading font-semibold transition-all duration-200 ${
+                className={`px-3 xl:px-3.5 py-2 rounded-full text-sm font-heading font-semibold whitespace-nowrap transition-all duration-200 ${
                   active
                     ? "bg-royal-light text-royal shadow-sm ring-1 ring-blue-200"
                     : "text-ink-primary hover:text-royal hover:bg-surface-soft"

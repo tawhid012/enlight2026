@@ -201,7 +201,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
       {/* Bottom Bar */}
       <div className="bg-navy-900 border-t border-white/10">
-        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/75">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200/75 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} {institution.institution_name}. All rights reserved.
           </p>

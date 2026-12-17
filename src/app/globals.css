@@ -12,6 +12,7 @@
     scroll-behavior: smooth;
     color: #0F1E36;
     background-color: #ffffff;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
