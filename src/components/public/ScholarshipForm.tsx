@@ -31,8 +31,8 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
 
   if (openExams.length === 0) {
     return (
-      <div className="p-8 border border-surface-border rounded-lg bg-surface-soft text-center">
-        <h3 className="font-heading text-lg font-semibold text-navy mb-2">
+      <div className="p-8 border border-surface-border bg-surface-ivory text-center">
+        <h3 className="font-editorial text-xl font-medium text-navy mb-2">
           Scholarship Registration Closed
         </h3>
         <p className="text-sm text-ink-secondary">
@@ -45,19 +45,19 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
   if (applicationCode) {
     return (
       <div
-        className="p-8 border border-emerald-200 bg-emerald-50/50 rounded-lg"
+        className="p-8 border border-emerald-200 bg-emerald-50/40"
         data-testid="scholarship-confirmation"
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3.5">
           <CheckCircle2 className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-heading text-xl font-semibold text-navy">
+            <h3 className="font-editorial text-2xl font-medium text-navy">
               Scholarship Registration Confirmed
             </h3>
             <p className="text-sm text-ink-secondary mt-2">
               Registration for <strong className="text-ink-primary">{form.student_name}</strong> has been recorded.
             </p>
-            <div className="mt-4 inline-block px-4 py-2.5 bg-white border border-emerald-200 rounded-md">
+            <div className="mt-4 inline-block px-4 py-2.5 bg-white border border-emerald-200">
               <span className="block text-[11px] uppercase tracking-wider text-ink-secondary">
                 Registration Code
               </span>
@@ -97,8 +97,11 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
     }
   };
 
+  const inputClass =
+    "w-full px-3.5 py-2.5 rounded border border-surface-border text-sm bg-white text-ink-primary focus:outline-none focus:ring-2 focus:ring-oxford/20 focus:border-oxford transition-colors";
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       <input
         type="text"
         name="website_hp"
@@ -113,7 +116,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
       {error && (
         <div
           role="alert"
-          className="p-3.5 rounded-md border border-red-200 bg-red-50 text-sm text-red-800"
+          className="p-3.5 rounded border border-red-200 bg-red-50 text-sm text-red-800"
         >
           {error}
         </div>
@@ -127,7 +130,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
           id="exam_id"
           value={form.exam_id}
           onChange={(e) => setForm({ ...form, exam_id: e.target.value })}
-          className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+          className={inputClass}
         >
           {openExams.map((ex) => (
             <option key={ex.id} value={ex.id}>
@@ -148,7 +151,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             required
             value={form.student_name}
             onChange={(e) => setForm({ ...form, student_name: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -162,7 +165,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             required
             value={form.current_school}
             onChange={(e) => setForm({ ...form, current_school: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -177,7 +180,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             value={form.current_class}
             onChange={(e) => setForm({ ...form, current_class: e.target.value })}
             placeholder="e.g., Class VI"
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -194,7 +197,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
                 applying_class: e.target.value as (typeof CLASSES)[number],
               })
             }
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           >
             {CLASSES.map((c) => (
               <option key={c} value={c}>
@@ -214,7 +217,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             required
             value={form.guardian_name}
             onChange={(e) => setForm({ ...form, guardian_name: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -229,7 +232,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             value={form.guardian_phone}
             onChange={(e) => setForm({ ...form, guardian_phone: e.target.value })}
             placeholder="10-digit mobile number"
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -242,7 +245,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             type="email"
             value={form.guardian_email}
             onChange={(e) => setForm({ ...form, guardian_email: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
 
@@ -255,22 +258,22 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
             type="text"
             value={form.address}
             onChange={(e) => setForm({ ...form, address: e.target.value })}
-            className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="p-4 rounded-md bg-surface-soft border border-surface-border">
+      <div className="p-4 rounded bg-surface-ivory border border-surface-border">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
             type="checkbox"
             checked={form.guardian_consent}
             onChange={(e) => setForm({ ...form, guardian_consent: e.target.checked })}
-            className="mt-1 h-4 w-4 rounded border-surface-border text-navy focus:ring-enlight-blue"
+            className="mt-1 h-4 w-4 rounded border-surface-border text-navy focus:ring-oxford"
           />
           <span className="text-xs text-ink-secondary leading-relaxed">
             As the parent or legal guardian, I confirm the details above are accurate and consent to Enlight Coaching Centre processing this scholarship registration under the{" "}
-            <a href="/privacy-policy" className="text-enlight-blue underline">
+            <a href="/privacy-policy" className="text-oxford underline">
               Privacy Policy
             </a>
             .
@@ -281,7 +284,7 @@ export function ScholarshipForm({ openExams }: ScholarshipFormProps) {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto px-6 py-3 rounded-md bg-navy hover:bg-navy-700 disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+        className="w-full sm:w-auto px-7 py-3 rounded bg-navy hover:bg-oxford disabled:opacity-60 text-white text-sm font-heading font-medium inline-flex items-center justify-center gap-2 transition-colors duration-200"
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
         <span>{submitting ? "Submitting Registration..." : "Register for Scholarship Test"}</span>

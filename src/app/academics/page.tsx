@@ -18,22 +18,25 @@ export default async function AcademicsPage() {
 
   return (
     <PublicShell>
-      <section className="bg-surface-soft border-b border-surface-border py-14">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-enlight-blue">
+      <section className="bg-surface-ivory border-b border-surface-border py-16 md:py-20">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
             Academic Directory
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-semibold text-navy mt-1">
+          </p>
+          <h1
+            className="font-editorial font-medium text-navy mt-2 leading-[1.15]"
+            style={{ fontSize: "clamp(2rem, 3.6vw, 2.85rem)" }}
+          >
             Classes VI–X Programmes &amp; Subjects
           </h1>
-          <p className="text-base text-ink-secondary mt-3 max-w-2xl">
+          <p className="text-base sm:text-[17px] text-ink-secondary mt-4 max-w-2xl leading-[1.7]">
             Select a class below to view subjects offered and active batch timings.
           </p>
         </div>
       </section>
 
-      <section className="py-14 bg-white border-b border-surface-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <section className="py-16 md:py-24 bg-white border-b border-surface-border">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
           <AcademicDirectory
             programmes={programmes}
             subjects={subjects}
@@ -42,24 +45,26 @@ export default async function AcademicsPage() {
         </div>
       </section>
 
-      <section id="subjects" className="py-14 bg-surface-soft border-b border-surface-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-navy mb-6">
+      <section id="subjects" className="py-16 md:py-24 bg-surface-ivory border-b border-surface-border">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+            Curriculum
+          </p>
+          <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-navy mt-2 mb-8">
             Subjects Offered
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
             {subjects.map((s) => (
-              <div
-                key={s.id}
-                className="p-5 rounded-lg bg-white border border-surface-border"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-heading font-semibold text-navy">{s.name}</h3>
-                  <span className="text-xs font-mono text-ink-secondary bg-surface-soft px-2 py-0.5 rounded border border-surface-border">
+              <div key={s.id} className="pt-5 border-t border-surface-border">
+                <div className="flex items-baseline justify-between mb-2">
+                  <h3 className="font-heading text-lg font-semibold text-navy">
+                    {s.name}
+                  </h3>
+                  <span className="text-xs font-mono text-ink-secondary">
                     {s.code}
                   </span>
                 </div>
-                <p className="text-xs text-ink-secondary leading-relaxed">
+                <p className="text-sm text-ink-secondary leading-relaxed">
                   {s.description}
                 </p>
               </div>
@@ -68,28 +73,31 @@ export default async function AcademicsPage() {
         </div>
       </section>
 
-      <section id="timings" className="py-14 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-navy mb-6">
+      <section id="timings" className="py-16 md:py-24 bg-white">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+            Schedule
+          </p>
+          <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-navy mt-2 mb-8">
             Active Batch Timetable
           </h2>
-          <div className="overflow-x-auto border border-surface-border rounded-lg">
+          <div className="border border-surface-border overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-surface-soft border-b border-surface-border text-xs uppercase text-ink-secondary">
+              <thead className="bg-surface-porcelain border-b border-surface-border text-xs font-heading uppercase tracking-wider text-ink-secondary">
                 <tr>
-                  <th className="px-5 py-3.5 font-semibold">Batch Name</th>
-                  <th className="px-5 py-3.5 font-semibold">Timing</th>
-                  <th className="px-5 py-3.5 font-semibold">Days</th>
+                  <th className="px-6 py-4 font-semibold">Batch Name</th>
+                  <th className="px-6 py-4 font-semibold">Timing</th>
+                  <th className="px-6 py-4 font-semibold">Days</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-border">
                 {batches.map((b) => (
                   <tr key={b.id}>
-                    <td className="px-5 py-4 font-medium text-navy">{b.name}</td>
-                    <td className="px-5 py-4 text-enlight-blue font-medium">
+                    <td className="px-6 py-4 font-heading font-semibold text-navy">{b.name}</td>
+                    <td className="px-6 py-4 text-oxford font-medium whitespace-nowrap">
                       {formatTime12h(b.start_time)} – {formatTime12h(b.end_time)}
                     </td>
-                    <td className="px-5 py-4 text-ink-secondary">
+                    <td className="px-6 py-4 text-ink-secondary">
                       {b.class_days.join(", ")}
                     </td>
                   </tr>

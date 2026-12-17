@@ -18,61 +18,70 @@ export default async function AnnouncementsPage() {
 
   return (
     <PublicShell>
-      <section className="bg-surface-soft border-b border-surface-border py-14">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <span className="text-xs font-semibold uppercase tracking-wider text-enlight-blue">
-            Institutional Notice Board
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl font-semibold text-navy mt-1">
+      <section className="bg-surface-ivory border-b border-surface-border py-16 md:py-20">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+            Notice Board
+          </p>
+          <h1
+            className="font-editorial font-medium text-navy mt-2 leading-[1.15]"
+            style={{ fontSize: "clamp(2rem, 3.6vw, 2.85rem)" }}
+          >
             Announcements &amp; Notices
           </h1>
-          <p className="text-base text-ink-secondary mt-3 max-w-2xl">
+          <p className="text-base sm:text-[17px] text-ink-secondary mt-4 max-w-2xl leading-[1.7]">
             Official updates regarding admissions, class schedules, and scholarship examinations.
           </p>
         </div>
       </section>
 
-      <section className="py-14 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
           {announcements.length === 0 ? (
-            <div className="p-8 border border-surface-border rounded-lg bg-surface-soft text-center text-sm text-ink-secondary">
+            <p className="py-8 text-sm text-ink-secondary border-t border-b border-surface-border">
               There are no active announcements at this time.
-            </div>
+            </p>
           ) : (
-            <div className="space-y-5">
+            <div className="divide-y divide-surface-border border-t border-b border-surface-border">
               {announcements.map((ann) => (
                 <article
                   key={ann.id}
-                  className="p-6 border border-surface-border rounded-lg bg-white"
+                  className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary mb-2">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-enlight-blue" />
+                  <div className="md:col-span-3 space-y-1 text-xs text-ink-secondary">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-3.5 h-3.5 text-oxford shrink-0" />
                       <time dateTime={ann.published_at}>
-                        Published {formatDateIST(ann.published_at)}
+                        {formatDateIST(ann.published_at)}
                       </time>
-                    </span>
+                    </div>
                     {ann.expires_at && (
-                      <span>Valid until {formatDateIST(ann.expires_at)}</span>
+                      <p className="text-[11px] text-ink-muted pl-5">
+                        Valid until {formatDateIST(ann.expires_at)}
+                      </p>
                     )}
                   </div>
-                  <h2 className="font-heading text-xl font-semibold text-navy">
-                    {ann.title}
-                  </h2>
-                  <p className="text-sm text-ink-secondary mt-2 leading-relaxed whitespace-pre-line">
-                    {ann.description}
-                  </p>
-                  {ann.attachment_url && (
-                    <a
-                      href={ann.attachment_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-enlight-blue hover:text-navy underline"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>View Attachment</span>
-                    </a>
-                  )}
+                  <div className="md:col-span-7">
+                    <h2 className="font-heading text-lg font-semibold text-navy">
+                      {ann.title}
+                    </h2>
+                    <p className="text-sm sm:text-[15px] text-ink-secondary mt-2 leading-relaxed whitespace-pre-line">
+                      {ann.description}
+                    </p>
+                  </div>
+                  <div className="md:col-span-2 md:text-right">
+                    {ann.attachment_url && (
+                      <a
+                        href={ann.attachment_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-oxford hover:text-navy underline"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>View Attachment</span>
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

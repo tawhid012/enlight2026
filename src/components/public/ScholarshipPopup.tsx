@@ -35,7 +35,7 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
     try {
       if (sessionStorage.getItem(SESSION_KEY) === "true") return;
     } catch {
-      // Ignore sessionStorage restrictions
+      // Ignore
     }
 
     const delayMs = Math.max(0, (settings.delay_seconds ?? 2) * 1000);
@@ -90,7 +90,7 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/65"
       role="dialog"
       aria-modal="true"
       aria-labelledby="scholarship-popup-title"
@@ -100,36 +100,37 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md bg-white rounded-lg border border-surface-border shadow-2xl overflow-hidden"
+        className="relative w-full max-w-md bg-white rounded-md border border-surface-border shadow-2xl overflow-hidden"
       >
+        <div className="h-1 bg-enlight-gold w-full" />
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close scholarship notice"
-          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 text-ink-secondary hover:text-navy flex items-center justify-center border border-surface-border shadow-sm"
+          className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded bg-white/95 text-ink-secondary hover:text-navy flex items-center justify-center border border-surface-border transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
         {settings.poster_url && (
-          <div className="bg-surface-soft border-b border-surface-border flex items-center justify-center max-h-64 overflow-hidden">
+          <div className="bg-surface-ivory border-b border-surface-border flex items-center justify-center max-h-60 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={settings.poster_url}
               alt={settings.title}
-              className="w-full max-h-64 object-contain"
+              className="w-full max-h-60 object-contain"
             />
           </div>
         )}
 
-        <div className="p-6">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-enlight-blue mb-2">
-            <Award className="w-4 h-4 text-enlight-gold" />
-            <span>Institutional Scholarship Notice</span>
+        <div className="p-6 sm:p-7">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-heading font-semibold uppercase tracking-[0.08em] text-oxford mb-2">
+            <Award className="w-3.5 h-3.5 text-enlight-gold" />
+            <span>Scholarship Announcement</span>
           </div>
           <h2
             id="scholarship-popup-title"
-            className="font-heading text-xl font-semibold text-navy mb-2"
+            className="font-editorial text-2xl font-medium text-navy leading-snug mb-2"
           >
             {settings.title}
           </h2>
@@ -138,10 +139,13 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
           </p>
 
           {associatedExam?.registration_deadline && (
-            <p className="text-xs text-ink-secondary flex items-center gap-1.5 mb-4">
-              <Calendar className="w-3.5 h-3.5 text-enlight-blue" />
+            <p className="text-xs text-ink-secondary flex items-center gap-1.5 mb-5">
+              <Calendar className="w-3.5 h-3.5 text-oxford" />
               <span>
-                Registration Deadline: {formatDateIST(associatedExam.registration_deadline)}
+                Registration Deadline:{" "}
+                <strong className="text-navy font-medium">
+                  {formatDateIST(associatedExam.registration_deadline)}
+                </strong>
               </span>
             </p>
           )}
@@ -150,14 +154,14 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
             <Link
               href="/scholarship"
               onClick={() => setOpen(false)}
-              className="w-full py-2.5 px-4 rounded-md bg-navy hover:bg-navy-700 text-white text-sm font-medium text-center transition-colors"
+              className="w-full py-2.5 px-4 rounded bg-navy hover:bg-oxford text-white text-sm font-heading font-medium text-center transition-colors duration-200"
             >
               {settings.cta_label || "Apply for Scholarship"}
             </Link>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="w-full py-2 px-4 rounded-md text-xs font-medium text-ink-secondary hover:text-navy hover:bg-surface-soft transition-colors"
+              className="w-full py-2 px-4 rounded text-xs font-medium text-ink-secondary hover:text-navy hover:bg-surface-porcelain transition-colors"
             >
               Skip for now
             </button>

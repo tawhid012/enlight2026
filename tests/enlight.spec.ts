@@ -56,13 +56,14 @@ test.describe("Enlight 2.0 - Public Website & Native Forms", () => {
       expect(res?.status(), `Route ${route} status`).toBe(200);
     }
 
-    // Check homepage academic directory tabs
-    await page.goto("/");
+    // Check academic directory tabs on /academics
+    await page.goto("/academics");
     const tabX = page.getByRole("tab", { name: "Class X" });
     await tabX.click();
     await expect(page.getByRole("tabpanel")).toContainText("Class X");
 
-    // Scholarship popup appears after delay (~2s), dismisses with Escape, and does not reappear on reload in same session
+    // Scholarship popup appears on homepage after delay (~2s), dismisses with Escape, and does not reappear on reload in same session
+    await page.goto("/");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible({ timeout: 6000 });
     await page.keyboard.press("Escape");
@@ -165,6 +166,10 @@ test.describe("Enlight 2.0 - Responsive Layout Verification", () => {
     test(`no horizontal overflow at ${vp.name} (${vp.width}px)`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto("/");
+      await page.screenshot({
+        path: `test-results/screenshots/home-${vp.name}-${vp.width}px.png`,
+        fullPage: vp.width === 1440 || vp.width === 375,
+      });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth
       );

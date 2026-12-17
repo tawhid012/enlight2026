@@ -38,18 +38,19 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-soft flex flex-col justify-center items-center px-4">
-      <div className="w-full max-w-md bg-white border border-surface-border rounded-lg shadow-sm p-8">
-        <div className="flex items-center gap-3 pb-6 border-b border-surface-border">
+    <div className="min-h-screen bg-surface-ivory flex flex-col justify-center items-center px-4">
+      <div className="w-full max-w-md bg-white border border-surface-border p-8 sm:p-10">
+        <div className="h-1 bg-enlight-gold w-12 mb-6" />
+        <div className="flex items-center gap-3.5 pb-6 border-b border-surface-border">
           <Image
             src="/images/enlight-logo.png"
             alt="Enlight Coaching Centre Logo"
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-md object-cover border border-surface-border"
+            width={44}
+            height={44}
+            className="w-11 h-11 rounded object-cover border border-surface-border"
           />
           <div>
-            <h1 className="font-heading text-lg font-semibold text-navy">
+            <h1 className="font-editorial text-xl font-medium text-navy">
               Enlight Administration
             </h1>
             <p className="text-xs text-ink-secondary">
@@ -58,11 +59,11 @@ export default function AdminLoginPage() {
           </div>
         </div>
 
-        <form onSubmit={handleLogin} className="mt-6 space-y-4">
+        <form onSubmit={handleLogin} className="mt-6 space-y-5">
           {error && (
             <div
               role="alert"
-              className="p-3 rounded-md border border-red-200 bg-red-50 text-xs text-red-800"
+              className="p-3 rounded border border-red-200 bg-red-50 text-xs text-red-800"
             >
               {error}
             </div>
@@ -80,7 +81,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@enlightcoaching.in"
-              className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+              className="w-full px-3.5 py-2.5 rounded border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-oxford/20 focus:border-oxford"
             />
           </div>
 
@@ -95,14 +96,14 @@ export default function AdminLoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-md border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-enlight-blue/30 focus:border-enlight-blue"
+              className="w-full px-3.5 py-2.5 rounded border border-surface-border text-sm focus:outline-none focus:ring-2 focus:ring-oxford/20 focus:border-oxford"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-md bg-navy hover:bg-navy-700 disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 px-4 rounded bg-navy hover:bg-oxford disabled:opacity-60 text-white text-sm font-heading font-medium inline-flex items-center justify-center gap-2 transition-colors"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
             <span>{loading ? "Signing In..." : "Sign In to Dashboard"}</span>

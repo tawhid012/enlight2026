@@ -15,19 +15,25 @@ export default async function PrivacyPolicyPage() {
 
   return (
     <PublicShell>
-      <section className="bg-surface-soft border-b border-surface-border py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h1 className="font-heading text-3xl font-semibold text-navy">
+      <section className="bg-surface-ivory border-b border-surface-border py-16 md:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+            Legal &amp; Data Protection
+          </p>
+          <h1
+            className="font-editorial font-medium text-navy mt-2"
+            style={{ fontSize: "clamp(2rem, 3.6vw, 2.75rem)" }}
+          >
             Privacy Policy
           </h1>
-          <p className="text-sm text-ink-secondary mt-2">
+          <p className="text-sm text-ink-secondary mt-3">
             {institution.institution_name} • Hailakandi, Assam
           </p>
         </div>
       </section>
 
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 text-sm text-ink-secondary leading-relaxed">
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-[15px] text-ink-secondary leading-[1.75]">
           <div>
             <h2 className="font-heading text-lg font-semibold text-navy mb-2">
               1. Information We Collect
@@ -60,7 +66,7 @@ export default async function PrivacyPolicyPage() {
               Guardians may request correction or deletion of enquiry records by contacting the coaching centre office at{" "}
               <a
                 href={`tel:${institution.phone_primary.replace(/\s+/g, "")}`}
-                className="text-enlight-blue underline"
+                className="text-oxford underline"
               >
                 {institution.phone_primary}
               </a>
