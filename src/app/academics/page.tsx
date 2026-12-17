@@ -11,12 +11,13 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Academic Programmes",
   description:
-    "Explore Classes VI to X academic programmes, subjects (English, Mathematics, Science, Social Science), and batch timings at Enlight Coaching Centre.",
+    "Explore Classes VI to XII academic programmes, Senior Secondary streams, subjects, and batch timings at Enlight Coaching Centre.",
   alternates: { canonical: "/academics" },
 };
 
 export default async function AcademicsPage() {
-  const { programmes, subjects, batches, content } = await getPublicSiteData();
+  const { programmes, streams, streamSubjects, subjects, batches, content } =
+    await getPublicSiteData();
 
   return (
     <PublicShell>
@@ -29,7 +30,7 @@ export default async function AcademicsPage() {
             className="font-heading font-extrabold text-white leading-tight"
             style={{ fontSize: "clamp(2rem, 3.6vw, 2.75rem)" }}
           >
-            Classes VI–X Programmes &amp; Subjects
+            Classes VI–XII Programmes &amp; Subjects
           </h1>
           <p className="text-base text-blue-100 mt-3 max-w-2xl leading-relaxed">
             Select a class below to view subjects offered, eligibility, and active batch timings for {content.admissions_status.sessionLabel}.
@@ -42,6 +43,8 @@ export default async function AcademicsPage() {
         <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
           <AcademicDirectory
             programmes={programmes}
+            streams={streams}
+            streamSubjects={streamSubjects}
             subjects={subjects}
             batches={batches}
           />
@@ -59,7 +62,7 @@ export default async function AcademicsPage() {
               Subjects Offered
             </h2>
             <p className="text-sm text-ink-secondary mt-2 max-w-2xl">
-              Aligned with CBSE and ASSEB syllabi across Classes VI through X.
+              Aligned with CBSE, ASSEB, and Senior Secondary curricula across Classes VI through XII.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

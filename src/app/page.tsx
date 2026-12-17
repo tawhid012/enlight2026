@@ -25,6 +25,8 @@ export default async function HomePage() {
   const {
     institution,
     programmes,
+    streams,
+    streamSubjects,
     subjects,
     batches,
     announcements,
@@ -32,6 +34,13 @@ export default async function HomePage() {
     popupSettings,
     content,
   } = data;
+
+  const juniorProgrammes = programmes.filter((p) =>
+    ["VI", "VII", "VIII", "IX", "X"].includes(p.class_code)
+  );
+  const seniorProgrammes = programmes.filter((p) =>
+    ["XI", "XII"].includes(p.class_code)
+  );
 
   const activeExam =
     scholarshipExams.find((e) => e.status === "registration_open") ??
@@ -93,14 +102,13 @@ export default async function HomePage() {
               <div className="mt-3 inline-block bg-enlight-gold px-3.5 py-1.5 rounded">
                 <p className="font-heading font-bold text-navy text-sm sm:text-base">
                   {content.admissions_status.isOpen
-                    ? "Now Open for Registrations — Classes VI to X"
+                    ? "Now Open for Registrations — Classes VI to XII"
                     : content.admissions_status.note}
                 </p>
               </div>
 
               <p className="mt-5 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-navy/80">
-                CBSE &amp; ASSEB &nbsp;|&nbsp;{" "}
-                {subjects.map((s) => s.name).join(" • ")}
+                CBSE, ASSEB &amp; Senior Secondary &nbsp;|&nbsp; Foundation to Class XII
               </p>
 
               <p className="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-lg">
@@ -163,7 +171,7 @@ export default async function HomePage() {
                       Enlight Coaching Centre
                     </span>
                     <p className="font-heading font-extrabold text-2xl sm:text-3xl mt-1 tracking-tight">
-                      Classes VI – X
+                      Classes VI – XII
                     </p>
                     <p className="text-xs sm:text-sm text-blue-100 mt-1.5 max-w-xs">
                       Concept-Based Learning • Small Batches • Regular Assessments
@@ -277,19 +285,25 @@ export default async function HomePage() {
               className="font-heading font-extrabold text-navy"
               style={{ fontSize: "clamp(1.75rem, 3vw, 2.4rem)" }}
             >
-              Courses Offered (Classes VI–X)
+              Courses Offered (Classes VI–XII)
             </h2>
             <p className="text-sm sm:text-base text-ink-secondary mt-2.5">
-              Structured class-wise batches with dedicated coverage of core school subjects.
+              Foundation (VI–VIII), Secondary (IX), Board Preparation (X), and Senior Secondary (XI–XII).
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {programmes.map((prog) => {
+            {juniorProgrammes.map((prog) => {
               const progSubjects = prog.subject_ids?.length
                 ? subjects.filter((s) => prog.subject_ids!.includes(s.id))
-                : subjects;
+                : subjects.filter((s) => ["ENG", "EGR", "MATH", "SCI", "SST"].includes(s.code));
               const isBoardClass = prog.class_code === "X" || prog.class_code === "IX";
+              const tierBadge =
+                prog.class_code === "X"
+                  ? "Board Prep"
+                  : prog.class_code === "IX"
+                  ? "Secondary"
+                  : "Foundation";
 
               return (
                 <article
@@ -307,11 +321,15 @@ export default async function HomePage() {
                           {prog.class_label}
                         </h3>
                       </div>
-                      {isBoardClass && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-enlight-gold text-[10px] font-heading font-bold uppercase tracking-wider">
-                          {prog.class_code === "X" ? "Board Prep" : "Foundation"}
-                        </span>
-                      )}
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-wider ${
+                          isBoardClass
+                            ? "bg-white/15 border border-white/25 text-enlight-gold"
+                            : "bg-white/10 text-blue-100"
+                        }`}
+                      >
+                        {tierBadge}
+                      </span>
                     </div>
 
                     <div className="p-6">
@@ -352,7 +370,7 @@ export default async function HomePage() {
                   Full Syllabus View
                 </span>
                 <h3 className="font-heading font-extrabold text-xl text-white">
-                  Compare Subjects &amp; Batches
+                  Compare Classes VI–XII
                 </h3>
                 <p className="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
                   Explore the interactive class-by-class curriculum directory and active batch schedules.
@@ -366,6 +384,77 @@ export default async function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+          </div>
+
+          {/* Dedicated Senior Secondary Programme Section (Classes XI–XII) */}
+          <div className="mt-12 rounded-2xl border border-surface-border bg-surface-soft p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-surface-border">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-navy text-enlight-gold text-[10px] font-heading font-bold uppercase tracking-wider mb-2.5">
+                  Senior Secondary Programme
+                </span>
+                <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-navy">
+                  Classes XI &amp; XII
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
+                  Stream-focused academic guidance for Senior Secondary students, with subjects and batches configured directly by the Enlight administration.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                {seniorProgrammes.map((sp) => (
+                  <Link
+                    key={sp.id}
+                    href={`/admissions?class=${encodeURIComponent(sp.class_label)}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-royal hover:bg-navy text-white text-xs sm:text-sm font-heading font-bold transition-colors shadow-sm"
+                  >
+                    <span>Apply for {sp.class_label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {streams.length === 0 ? (
+              <div className="pt-6 text-xs sm:text-sm text-ink-secondary">
+                Senior Secondary streams and subject combinations for Classes XI and XII are published here once finalized by the administration. Guardians may submit an admission enquiry for Class XI or Class XII above.
+              </div>
+            ) : (
+              <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+                {streams.map((st) => {
+                  const mappedSubjectIds = streamSubjects
+                    .filter((m) => m.stream_id === st.id)
+                    .map((m) => m.subject_id);
+                  const streamSubjs = subjects.filter((s) =>
+                    mappedSubjectIds.includes(s.id)
+                  );
+                  return (
+                    <div
+                      key={st.id}
+                      className="bg-white rounded-xl border border-surface-border p-5 shadow-sm"
+                    >
+                      <h4 className="font-heading font-bold text-navy text-base">
+                        {st.name}
+                      </h4>
+                      <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
+                        {st.description}
+                      </p>
+                      {streamSubjs.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {streamSubjs.map((sub) => (
+                            <span
+                              key={sub.id}
+                              className="px-2.5 py-0.5 rounded bg-royal-light text-royal text-[11px] font-semibold"
+                            >
+                              {sub.name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </section>

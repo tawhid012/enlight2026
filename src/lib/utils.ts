@@ -84,3 +84,15 @@ export function buildCsv(headers: string[], rows: Array<Array<unknown>>): string
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }
+
+export function buildUpiIntentUri(params: {
+  upiId: string;
+  recipientName: string;
+  amountPaise: number;
+  note: string;
+}): string {
+  const amount = (Math.max(0, params.amountPaise) / 100).toFixed(2);
+  return `upi://pay?pa=${encodeURIComponent(params.upiId)}&pn=${encodeURIComponent(
+    params.recipientName
+  )}&am=${amount}&cu=INR&tn=${encodeURIComponent(params.note)}`;
+}

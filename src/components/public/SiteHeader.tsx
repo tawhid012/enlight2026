@@ -53,7 +53,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
             </span>
             <span className="hidden sm:inline text-white/25">|</span>
             <span className="hidden sm:inline text-blue-100 font-medium">
-              Classes VI–X • CBSE &amp; ASSEB
+              Classes VI–XII • CBSE, ASSEB &amp; Senior Secondary
             </span>
           </div>
 
@@ -93,7 +93,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
               {institution.institution_name}
             </span>
             <span className="block text-[10.5px] font-heading font-bold uppercase tracking-[0.1em] text-royal mt-0.5">
-              Classes VI–X • Hailakandi
+              Classes VI–XII • Hailakandi
             </span>
           </div>
         </Link>

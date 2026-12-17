@@ -1,0 +1,185 @@
+import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { formatDateTimeIST, rupeesFromPaise } from "./utils";
+import type {
+  InstitutionSettings,
+  ScholarshipApplication,
+  ScholarshipExam,
+} from "./types";
+
+export async function generateScholarshipAdmitCardPdf(params: {
+  institution: InstitutionSettings;
+  exam: ScholarshipExam;
+  application: ScholarshipApplication;
+}): Promise<Uint8Array> {
+  const { institution, exam, application } = params;
+  const pdfDoc = await PDFDocument.create();
+  const page = pdfDoc.addPage([595.28, 841.89]); // A4
+  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+
+  const navy = rgb(12 / 255, 45 / 255, 107 / 255);
+  const royal = rgb(20 / 255, 72 / 255, 166 / 255);
+  const gold = rgb(250 / 255, 204 / 255, 21 / 255);
+  const ink = rgb(15 / 255, 30 / 255, 54 / 255);
+  const muted = rgb(71 / 255, 85 / 255, 105 / 255);
+  const border = rgb(220 / 255, 228 / 255, 240 / 255);
+  const softBg = rgb(244 / 255, 247 / 255, 252 / 255);
+
+  const { width, height } = page.getSize();
+
+  // Header band
+  page.drawRectangle({ x: 0, y: height - 110, width, height: 110, color: navy });
+  page.drawRectangle({ x: 0, y: height - 115, width, height: 5, color: gold });
+
+  page.drawText(institution.institution_name.toUpperCase(), {
+    x: 48,
+    y: height - 46,
+    size: 18,
+    font: fontBold,
+    color: rgb(1, 1, 1),
+  });
+  page.drawText(institution.address, {
+    x: 48,
+    y: height - 66,
+    size: 9.5,
+    font: fontRegular,
+    color: rgb(0.84, 0.89, 0.96),
+  });
+  page.drawText(`Phone: ${institution.phone_primary}`, {
+    x: 48,
+    y: height - 82,
+    size: 9.5,
+    font: fontRegular,
+    color: rgb(0.84, 0.89, 0.96),
+  });
+
+  // Title & Admit Card Number
+  let y = height - 155;
+  page.drawText("SCHOLARSHIP EXAMINATION ADMIT CARD", {
+    x: 48,
+    y,
+    size: 15,
+    font: fontBold,
+    color: navy,
+  });
+  y -= 20;
+  page.drawText(exam.title, {
+    x: 48,
+    y,
+    size: 12,
+    font: fontBold,
+    color: royal,
+  });
+
+  page.drawText(`Admit Card No: ${application.admit_card_number || "PENDING"}`, {
+    x: width - 235,
+    y: height - 155,
+    size: 10.5,
+    font: fontBold,
+    color: navy,
+  });
+  page.drawText(`Application Code: ${application.application_code}`, {
+    x: width - 235,
+    y: height - 173,
+    size: 9.5,
+    font: fontRegular,
+    color: muted,
+  });
+
+  // Candidate Box
+  y -= 24;
+  page.drawRectangle({
+    x: 48,
+    y: y - 165,
+    width: width - 96,
+    height: 165,
+    color: softBg,
+    borderColor: border,
+    borderWidth: 1,
+  });
+
+  const drawField = (label: string, val: string, xPos: number, yPos: number) => {
+    page.drawText(label, { x: xPos, y: yPos, size: 8.5, font: fontBold, color: muted });
+    page.drawText(val, { x: xPos, y: yPos - 14, size: 11, font: fontBold, color: ink });
+  };
+
+  drawField("CANDIDATE NAME", application.student_name, 64, y - 24);
+  drawField("APPLYING CLASS", application.applying_class, 320, y - 24);
+  drawField("CURRENT CLASS & SCHOOL", `${application.current_class} - ${application.current_school}`, 64, y - 64);
+  drawField("GUARDIAN NAME", application.guardian_name, 64, y - 104);
+  drawField("WHATSAPP / CONTACT", application.whatsapp_number || application.guardian_phone, 320, y - 104);
+  drawField(
+    "REGISTRATION FEE STATUS",
+    `VERIFIED (Rs. ${rupeesFromPaise(exam.registration_fee_paise)}) | Ref: ${application.upi_transaction_ref}`,
+    64,
+    y - 142
+  );
+
+  // Venue & Schedule
+  y -= 195;
+  page.drawText("EXAMINATION VENUE & SCHEDULE", {
+    x: 48,
+    y,
+    size: 11,
+    font: fontBold,
+    color: navy,
+  });
+  y -= 20;
+  page.drawText(`Venue: ${exam.venue || institution.address}`, {
+    x: 48,
+    y,
+    size: 10,
+    font: fontRegular,
+    color: ink,
+  });
+  y -= 18;
+  page.drawText(
+    `Date & Time: ${exam.exam_datetime ? formatDateTimeIST(exam.exam_datetime) : "To be notified via WhatsApp"}`,
+    {
+      x: 48,
+      y,
+      size: 10,
+      font: fontRegular,
+      color: ink,
+    }
+  );
+
+  // Instructions
+  y -= 34;
+  page.drawText("IMPORTANT INSTRUCTIONS", {
+    x: 48,
+    y,
+    size: 11,
+    font: fontBold,
+    color: navy,
+  });
+  y -= 18;
+  const instructions = [
+    "1. Carry a printed or digital copy of this Admit Card to the examination hall.",
+    "2. Bring a valid school ID card and basic stationery (pen, pencil).",
+    "3. Report to the examination centre at least 20 minutes before the scheduled start time.",
+    exam.instructions ? `4. ${exam.instructions}` : "",
+  ].filter(Boolean);
+
+  for (const line of instructions) {
+    page.drawText(line.slice(0, 95), {
+      x: 48,
+      y,
+      size: 9.5,
+      font: fontRegular,
+      color: muted,
+    });
+    y -= 16;
+  }
+
+  page.drawLine({ start: { x: 48, y: 88 }, end: { x: width - 48, y: 88 }, thickness: 0.75, color: border });
+  page.drawText("Generated by Enlight Coaching Centre Administration.", {
+    x: 48,
+    y: 68,
+    size: 9,
+    font: fontRegular,
+    color: muted,
+  });
+
+  return pdfDoc.save();
+}

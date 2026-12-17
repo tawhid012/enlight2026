@@ -4,6 +4,7 @@ import { isLocalTestMode, isSupabaseConfigured } from "./supabase/config";
 import { readLocalDb, writeLocalDb } from "./local-db";
 import type { AuthenticatedAdmin } from "./auth";
 import type {
+  AcademicStream,
   AdmissionStatus,
   Announcement,
   Batch,
@@ -14,8 +15,10 @@ import type {
   ReminderSettings,
   ScholarshipApplicationStatus,
   ScholarshipExam,
+  ScholarshipPaymentStatus,
   ScholarshipPopupSettings,
   Student,
+  Subject,
   WebsiteContentBundle,
 } from "./types";
 
@@ -316,6 +319,7 @@ export async function convertAdmissionToStudent(
       student_code: code,
       full_name: app.student_name,
       programme_id: batch.programme_id,
+      stream_id: app.stream_id ?? batch.stream_id ?? null,
       class_label: app.class_applying_for,
       school_name: app.current_school,
       guardian_name: app.guardian_name,
@@ -576,6 +580,11 @@ export async function upsertScholarshipExam(
       instructions: exam.instructions ?? "",
       benefits: exam.benefits ?? "",
       status: exam.status ?? "draft",
+      registration_fee_paise: exam.registration_fee_paise ?? 5000,
+      upi_id: exam.upi_id ?? "8011422499-3@ybl",
+      upi_recipient_name: exam.upi_recipient_name ?? "Enlight Coaching Centre",
+      upi_payment_note: exam.upi_payment_note ?? "Scholarship Registration",
+      upi_recipient_confirmed: exam.upi_recipient_confirmed ?? false,
       created_at: now,
       updated_at: now,
     };
@@ -624,6 +633,188 @@ export async function updateScholarshipApplicationStatus(
     .single();
   if (error) throw new Error(error.message);
   return data;
+}
+
+export async function verifyScholarshipPayment(
+  admin: AuthenticatedAdmin,
+  id: string,
+  decision: ScholarshipPaymentStatus,
+  admin_notes?: string
+) {
+  const now = new Date().toISOString();
+  if (!useSupabase()) {
+    const db = readLocalDb();
+    const idx = db.scholarship_applications.findIndex((a) => a.id === id);
+    if (idx === -1) throw new Error("Scholarship application not found");
+    const existing = db.scholarship_applications[idx];
+    const verifiedCount = db.scholarship_applications.filter((a) => a.admit_card_number).length + 1;
+    const admitNumber =
+      decision === "verified"
+        ? existing.admit_card_number ||
+          `ENL-AC-${new Date().getFullYear()}-${String(verifiedCount).padStart(4, "0")}`
+        : null;
+
+    db.scholarship_applications[idx] = {
+      ...existing,
+      payment_status: decision,
+      status: decision === "verified" ? "verified" : "rejected",
+      payment_verified_by: admin.id,
+      payment_verified_at: now,
+      admit_card_number: admitNumber,
+      admit_card_generated_at: decision === "verified" ? existing.admit_card_generated_at || now : null,
+      admin_notes: admin_notes ?? existing.admin_notes,
+      updated_at: now,
+    };
+    writeLocalDb(db);
+    await logAudit(admin, "scholarship.payment_verify", "scholarship_application", id, {
+      decision,
+      admit_card_number: admitNumber,
+    });
+    return db.scholarship_applications[idx];
+  }
+
+  const supabase = createServiceRoleClient()!;
+  const { data: existing } = await supabase
+    .from("scholarship_applications")
+    .select("*")
+    .eq("id", id)
+    .single();
+  if (!existing) throw new Error("Scholarship application not found");
+
+  let admitNumber = existing.admit_card_number as string | null;
+  if (decision === "verified" && !admitNumber) {
+    const { count } = await supabase
+      .from("scholarship_applications")
+      .select("*", { count: "exact", head: true })
+      .not("admit_card_number", "is", null);
+    admitNumber = `ENL-AC-${new Date().getFullYear()}-${String((count ?? 0) + 1).padStart(4, "0")}`;
+  }
+
+  const { data, error } = await supabase
+    .from("scholarship_applications")
+    .update({
+      payment_status: decision,
+      status: decision === "verified" ? "verified" : "rejected",
+      payment_verified_by: admin.id,
+      payment_verified_at: now,
+      admit_card_number: decision === "verified" ? admitNumber : null,
+      admit_card_generated_at: decision === "verified" ? existing.admit_card_generated_at || now : null,
+      admin_notes: admin_notes ?? existing.admin_notes,
+    })
+    .eq("id", id)
+    .select("*")
+    .single();
+  if (error) throw new Error(error.message);
+  await logAudit(admin, "scholarship.payment_verify", "scholarship_application", id, {
+    decision,
+    admit_card_number: admitNumber,
+  });
+  return data;
+}
+
+export async function saveAcademicStream(
+  admin: AuthenticatedAdmin,
+  stream: Partial<AcademicStream> & { name: string; code: string }
+): Promise<AcademicStream> {
+  if (!useSupabase()) {
+    const db = readLocalDb();
+    if (stream.id) {
+      const idx = db.academic_streams.findIndex((s) => s.id === stream.id);
+      if (idx === -1) throw new Error("Stream not found");
+      db.academic_streams[idx] = { ...db.academic_streams[idx], ...stream };
+      writeLocalDb(db);
+      return db.academic_streams[idx];
+    }
+    const created: AcademicStream = {
+      id: crypto.randomUUID(),
+      name: stream.name,
+      code: stream.code,
+      description: stream.description ?? "",
+      is_active: stream.is_active ?? true,
+      sort_order: stream.sort_order ?? db.academic_streams.length + 1,
+    };
+    db.academic_streams.push(created);
+    writeLocalDb(db);
+    await logAudit(admin, "academics.stream_save", "academic_stream", created.id, { name: created.name });
+    return created;
+  }
+  const supabase = createServiceRoleClient()!;
+  const { data, error } = await supabase
+    .from("academic_streams")
+    .upsert(stream)
+    .select("*")
+    .single();
+  if (error) throw new Error(error.message);
+  await logAudit(admin, "academics.stream_save", "academic_stream", data.id, { name: data.name });
+  return data;
+}
+
+export async function createSubject(
+  admin: AuthenticatedAdmin,
+  subject: { name: string; code: string; description: string }
+): Promise<Subject> {
+  if (!useSupabase()) {
+    const db = readLocalDb();
+    const created: Subject = {
+      id: crypto.randomUUID(),
+      name: subject.name,
+      code: subject.code.toUpperCase(),
+      description: subject.description,
+      sort_order: db.subjects.length + 1,
+      is_active: true,
+    };
+    db.subjects.push(created);
+    writeLocalDb(db);
+    await logAudit(admin, "academics.subject_create", "subject", created.id, { name: created.name });
+    return created;
+  }
+  const supabase = createServiceRoleClient()!;
+  const { data, error } = await supabase
+    .from("subjects")
+    .insert({ ...subject, code: subject.code.toUpperCase(), is_active: true })
+    .select("*")
+    .single();
+  if (error) throw new Error(error.message);
+  await logAudit(admin, "academics.subject_create", "subject", data.id, { name: data.name });
+  return data;
+}
+
+export async function updateStreamSubjects(
+  admin: AuthenticatedAdmin,
+  stream_id: string,
+  programme_id: string,
+  subject_ids: string[]
+) {
+  if (!useSupabase()) {
+    const db = readLocalDb();
+    db.stream_subjects = db.stream_subjects.filter(
+      (m) => !(m.stream_id === stream_id && m.programme_id === programme_id)
+    );
+    for (const sid of subject_ids) {
+      db.stream_subjects.push({ stream_id, programme_id, subject_id: sid });
+    }
+    writeLocalDb(db);
+    await logAudit(admin, "academics.stream_subjects", "stream_subjects", stream_id, {
+      programme_id,
+      count: subject_ids.length,
+    });
+    return;
+  }
+  const supabase = createServiceRoleClient()!;
+  await supabase
+    .from("stream_subjects")
+    .delete()
+    .eq("stream_id", stream_id)
+    .eq("programme_id", programme_id);
+  if (subject_ids.length) {
+    await supabase.from("stream_subjects").insert(
+      subject_ids.map((sid) => ({ stream_id, programme_id, subject_id: sid }))
+    );
+  }
+  await logAudit(admin, "academics.stream_subjects", "stream_subjects", stream_id, {
+    programme_id,
+    count: subject_ids.length,
+  });
 }
 
 export async function updatePopupSettings(

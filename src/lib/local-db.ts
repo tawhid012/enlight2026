@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type {
   AcademicProgramme,
+  AcademicStream,
   AdmissionApplication,
   Announcement,
   AuditLog,
@@ -14,6 +15,7 @@ import type {
   ScholarshipApplication,
   ScholarshipExam,
   ScholarshipPopupSettings,
+  StreamSubjectMapping,
   Student,
   Subject,
   WebsiteContentBundle,
@@ -22,6 +24,8 @@ import type {
 export interface LocalDatabase {
   institution_settings: InstitutionSettings;
   academic_programmes: AcademicProgramme[];
+  academic_streams: AcademicStream[];
+  stream_subjects: StreamSubjectMapping[];
   subjects: Subject[];
   batches: Batch[];
   students: Student[];
@@ -47,6 +51,8 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
   const progVIII = "11111111-1111-4111-8111-111111111108";
   const progIX = "11111111-1111-4111-8111-111111111109";
   const progX = "11111111-1111-4111-8111-111111111110";
+  const progXI = "11111111-1111-4111-8111-111111111111";
+  const progXII = "11111111-1111-4111-8111-111111111112";
 
   const subEng = "22222222-2222-4222-8222-222222222201";
   const subEgr = "22222222-2222-4222-8222-222222222202";
@@ -123,7 +129,54 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
         is_active: true,
         subject_ids: allSubjectIds,
       },
+      {
+        id: progXI,
+        class_code: "XI",
+        class_label: "Class XI",
+        sort_order: 11,
+        description: "Senior Secondary foundation with stream-specific academic guidance.",
+        eligibility: "Students entering Class XI (CBSE / ASSEB / AHSEC)",
+        is_active: true,
+        subject_ids: [],
+      },
+      {
+        id: progXII,
+        class_code: "XII",
+        class_label: "Class XII",
+        sort_order: 12,
+        description: "Senior Secondary board preparation with stream-focused instruction.",
+        eligibility: "Students entering Class XII (CBSE / ASSEB / AHSEC)",
+        is_active: true,
+        subject_ids: [],
+      },
     ],
+    academic_streams: [
+      {
+        id: "66666666-6666-4666-8666-666666666601",
+        name: "Science",
+        code: "SCI-STR",
+        description: "Physics, Chemistry, Mathematics / Biology and core languages.",
+        is_active: false,
+        sort_order: 1,
+      },
+      {
+        id: "66666666-6666-4666-8666-666666666602",
+        name: "Commerce",
+        code: "COM-STR",
+        description: "Accountancy, Business Studies, Economics and core languages.",
+        is_active: false,
+        sort_order: 2,
+      },
+      {
+        id: "66666666-6666-4666-8666-666666666603",
+        name: "Arts / Humanities",
+        code: "ART-STR",
+        description: "History, Political Science, Economics, Sociology and core languages.",
+        is_active: false,
+        sort_order: 3,
+      },
+    ],
+    stream_subjects: [],
     subjects: [
       {
         id: subEng,
@@ -216,6 +269,11 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
           "Bring a valid school ID card and basic stationery. Report 20 minutes before the examination.",
         benefits: "Merit-based tuition fee concessions as per examination performance.",
         status: "registration_open",
+        registration_fee_paise: 5000,
+        upi_id: "8011422499-3@ybl",
+        upi_recipient_name: "Enlight Coaching Centre",
+        upi_payment_note: "Scholarship Registration",
+        upi_recipient_confirmed: false,
         created_at: now,
         updated_at: now,
       },
@@ -238,9 +296,9 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
     announcements: [
       {
         id: "55555555-5555-4555-8555-555555555501",
-        title: "Admissions Open for Classes VI–X (2026–2027 Session)",
+        title: "Admissions Open for Classes VI–XII (2026–2027 Session)",
         description:
-          "Enlight Coaching Centre is accepting applications for Morning (7:00 AM–9:00 AM) and Evening (3:00 PM–5:00 PM) batches.",
+          "Enlight Coaching Centre is accepting applications for Classes VI–XII across Morning (7:00 AM–9:00 AM) and Evening (3:00 PM–5:00 PM) batches.",
         published_at: now,
         expires_at: null,
         attachment_url: null,
@@ -253,14 +311,14 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
       hero: {
         headline: "Building strong foundations for a brighter future.",
         description:
-          "Structured academic learning and personalized guidance for students of Classes VI–X in Hailakandi.",
+          "Structured academic learning and personalized guidance for students of Classes VI–XII in Hailakandi.",
         primaryCta: "Explore Academic Programmes",
         secondaryCta: "Apply for Admission",
       },
       about: {
         title: "About Enlight Coaching Centre",
         intro:
-          "Enlight Coaching Centre provides quality education for students from Class VI to Class X. We believe in nurturing young minds through structured, concept-based learning.",
+          "Enlight Coaching Centre provides quality education for students from Class VI to Class XII. We believe in nurturing young minds through structured, concept-based learning.",
         philosophy:
           "Our approach prioritizes conceptual clarity over rote learning, disciplined study habits with regular assessments, and small batch sizes so every student receives individual attention.",
         pillars: [
@@ -295,13 +353,13 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
       admissions_status: {
         isOpen: true,
         sessionLabel: "Academic Session 2026–2027",
-        note: "Admissions are open for Classes VI–X (CBSE & ASSEB).",
+        note: "Admissions are open for Classes VI–XII (CBSE, ASSEB & AHSEC).",
       },
       faqs: [
         {
           question: "Which classes and boards are supported at Enlight?",
           answer:
-            "We offer structured coaching for Classes VI to X covering both CBSE and ASSEB curricula.",
+            "We offer structured coaching for Classes VI to XII covering CBSE, ASSEB, and Senior Secondary curricula.",
         },
         {
           question: "What are the available batch timings?",
@@ -319,9 +377,9 @@ export function getInitialVerifiedDatabase(): LocalDatabase {
         instagramUrl: "",
       },
       seo: {
-        siteTitle: "Enlight Coaching Centre | Classes VI–X Academic Coaching, Hailakandi",
+        siteTitle: "Enlight Coaching Centre | Classes VI–XII Academic Coaching, Hailakandi",
         metaDescription:
-          "Enlight Coaching Centre in Hailakandi offers structured CBSE & ASSEB academic coaching for Classes VI–X in English, Mathematics, Science, and Social Science.",
+          "Enlight Coaching Centre in Hailakandi offers structured academic coaching for Classes VI–XII across Foundation, Secondary, Board Prep, and Senior Secondary programmes.",
       },
     },
     reminder_settings: {

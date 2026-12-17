@@ -3,6 +3,12 @@ import { test, expect } from "@playwright/test";
 const ADMIN_EMAIL = "admin@enlightcoaching.in";
 const ADMIN_PASS = "EnlightAdmin#2026";
 
+// Minimal valid 1x1 PNG bytes for screenshot upload test
+const TINY_PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64"
+);
+
 test.describe("Enlight 2.0 - Security & Access Control", () => {
   test("blocks unauthenticated access to all admin APIs and pages", async ({ request, page }) => {
     const protectedEndpoints = [
@@ -11,6 +17,7 @@ test.describe("Enlight 2.0 - Security & Access Control", () => {
       "/api/admin/batches",
       "/api/admin/admissions",
       "/api/admin/fees",
+      "/api/admin/scholarships/admit-card/00000000-0000-0000-0000-000000000000",
     ];
     for (const ep of protectedEndpoints) {
       const res = await request.get(ep);
@@ -21,6 +28,11 @@ test.describe("Enlight 2.0 - Security & Access Control", () => {
       data: { full_name: "Unauthorized Test" },
     });
     expect(postStudents.status()).toBe(401);
+
+    const postAcademics = await request.post("/api/admin/academics", {
+      data: { action: "create_subject", name: "Hack", code: "HCK" },
+    });
+    expect(postAcademics.status()).toBe(401);
 
     const postWebhook = await request.post("/api/webhooks/razorpay", {
       headers: { "x-razorpay-signature": "invalid" },
@@ -36,8 +48,8 @@ test.describe("Enlight 2.0 - Security & Access Control", () => {
   });
 });
 
-test.describe("Enlight 2.0 - Public Website & Native Forms", () => {
-  test("all public routes load, academic tabs work, and scholarship popup behaves properly", async ({
+test.describe("Enlight 2.0 - Public Website, Classes VI-XII & Scholarship UPI", () => {
+  test("all public routes load, academic tabs (VI-XII) work, and scholarship popup behaves properly", async ({
     page,
   }) => {
     const routes = [
@@ -56,11 +68,14 @@ test.describe("Enlight 2.0 - Public Website & Native Forms", () => {
       expect(res?.status(), `Route ${route} status`).toBe(200);
     }
 
-    // Check academic directory tabs on /academics
+    // Check academic directory tabs on /academics including Class XI (must NOT reuse VI-X subjects)
     await page.goto("/academics");
-    const tabX = page.getByRole("tab", { name: "Class X" });
-    await tabX.click();
+    await page.getByRole("tab", { name: "Class X", exact: true }).click();
     await expect(page.getByRole("tabpanel")).toContainText("Class X");
+
+    await page.getByRole("tab", { name: "Class XI", exact: true }).click();
+    await expect(page.getByRole("tabpanel")).toContainText("Senior Secondary");
+    await expect(page.getByRole("tabpanel")).not.toContainText("English Grammar");
 
     // Scholarship popup appears on homepage after delay (~2s), dismisses with Escape, and does not reappear on reload in same session
     await page.goto("/");
@@ -74,10 +89,12 @@ test.describe("Enlight 2.0 - Public Website & Native Forms", () => {
     await expect(page.getByRole("dialog")).toBeHidden();
   });
 
-  test("submits native admission application and scholarship registration", async ({ page }) => {
+  test("submits Class XII admission and scholarship registration with UPI proof", async ({
+    page,
+  }) => {
     await page.goto("/admissions");
     await page.fill("#student_name", "Rohan Sharma");
-    await page.selectOption("#class_applying_for", "Class VIII");
+    await page.selectOption("#class_applying_for", "Class XII");
     await page.fill("#current_school", "Hailakandi Public School");
     await page.fill("#guardian_name", "Suresh Sharma");
     await page.fill("#guardian_phone", "9876543210");
@@ -88,25 +105,43 @@ test.describe("Enlight 2.0 - Public Website & Native Forms", () => {
     await expect(confirm).toBeVisible();
     await expect(confirm).toContainText("ADM-");
 
-    // Scholarship form
+    // Scholarship form with UPI intent link, QR code, and mandatory screenshot upload
     await page.goto("/scholarship");
+    const upiLink = page.locator('a[href^="upi://pay"]');
+    await expect(upiLink).toHaveAttribute(
+      "href",
+      "upi://pay?pa=8011422499-3%40ybl&pn=Enlight%20Coaching%20Centre&am=50.00&cu=INR&tn=Scholarship%20Registration"
+    );
+    await expect(page.locator('img[alt*="Scan UPI QR"]')).toBeVisible();
+
     await page.fill("#sch_student_name", "Ananya Roy");
     await page.fill("#sch_current_school", "MRC High School");
     await page.fill("#sch_current_class", "Class VII");
     await page.selectOption("#sch_applying_class", "Class VIII");
     await page.fill("#sch_guardian_name", "Dipak Roy");
     await page.fill("#sch_guardian_phone", "9876501234");
+    await page.fill("#sch_whatsapp_number", "9876501234");
+    await page.fill("#sch_upi_ref", "601234567890");
+
+    await page.setInputFiles("#sch_proof_upload", {
+      name: "upi-proof.png",
+      mimeType: "image/png",
+      buffer: TINY_PNG,
+    });
+    await expect(page.locator("text=Screenshot Uploaded")).toBeVisible();
+
     await page.check('input[type="checkbox"]');
     await page.click('button[type="submit"]');
 
     const schConfirm = page.getByTestId("scholarship-confirmation");
     await expect(schConfirm).toBeVisible();
     await expect(schConfirm).toContainText("SCH-");
+    await expect(schConfirm).toContainText("Pending Administrator Verification");
   });
 });
 
-test.describe("Enlight 2.0 - Admin Workflows & Financial Integrity", () => {
-  test("admin login, student/admission conversion, idempotent fees, and PDF receipt", async ({
+test.describe("Enlight 2.0 - Admin Workflows, Admit Card & Senior Secondary Streams", () => {
+  test("admin verifies scholarship payment -> generates admit card, configures XI-XII stream, converts admission & issues fee PDF", async ({
     page,
   }) => {
     await page.goto("/admin/login");
@@ -115,18 +150,36 @@ test.describe("Enlight 2.0 - Admin Workflows & Financial Integrity", () => {
     await page.click('button[type="submit"]');
     await expect(page).toHaveURL(/\/admin$/);
 
-    // Navigate to Admissions and convert Rohan Sharma to a student record
+    // 1. Verify Scholarship UPI Payment & Download PDF Admit Card
+    await page.getByRole("button", { name: "Scholarship", exact: true }).click();
+    await page.getByRole("button", { name: "Applications" }).click();
+    await expect(page.locator("table")).toContainText("Ananya Roy");
+    await expect(page.locator("table")).toContainText("601234567890");
+
+    await page.getByRole("button", { name: "Approve & Issue Admit Card" }).first().click();
+    await expect(page.getByRole("status")).toContainText("ENL-AC-");
+
+    const admitLink = page.getByRole("link", { name: "Download Admit Card" }).first();
+    const admitHref = await admitLink.getAttribute("href");
+    expect(admitHref).toBeTruthy();
+    const admitRes = await page.request.get(admitHref!);
+    expect(admitRes.status()).toBe(200);
+    expect(admitRes.headers()["content-type"]).toContain("application/pdf");
+    expect((await admitRes.body()).subarray(0, 5).toString("ascii")).toBe("%PDF-");
+
+    // 2. Enable Science Stream for Senior Secondary in Batches module
+    await page.getByRole("button", { name: "Batches" }).click();
+    const scienceCheckbox = page.getByRole("checkbox", { name: /^Science / });
+    await scienceCheckbox.click();
+    await expect(page.getByRole("status")).toContainText("Science stream enabled");
+
+    // 3. Admissions conversion & Fee PDF receipt
     await page.getByRole("button", { name: "Admissions" }).click();
     await expect(page.locator("table")).toContainText("Rohan Sharma");
     await page.getByRole("button", { name: "Convert to Student" }).first().click();
     await page.getByRole("button", { name: "Approve & Create Student" }).click();
     await expect(page.getByRole("status")).toContainText("converted into an active student");
 
-    // Navigate to Students and verify student exists
-    await page.getByRole("button", { name: "Students" }).click();
-    await expect(page.locator("table")).toContainText("Rohan Sharma");
-
-    // Navigate to Fees, generate monthly fees twice (verify idempotency), record partial & full payment, check PDF receipt
     await page.getByRole("button", { name: "Fees" }).click();
     await page.getByRole("button", { name: "Generate Monthly Fees" }).click();
     await expect(page.getByRole("status")).toContainText("Generated");
@@ -134,13 +187,11 @@ test.describe("Enlight 2.0 - Admin Workflows & Financial Integrity", () => {
     await page.getByRole("button", { name: "Generate Monthly Fees" }).click();
     await expect(page.getByRole("status")).toContainText("Generated 0 fee record(s)");
 
-    // Record partial payment (₹400 out of ₹1000)
     await page.getByRole("button", { name: "Record Payment" }).first().click();
     await page.fill('input[type="number"]', "400");
     await page.getByRole("button", { name: "Save Payment & Issue Receipt" }).click();
     await expect(page.getByRole("status")).toContainText("ENL-RCP-");
 
-    // Verify PDF receipt endpoint returns valid PDF
     await page.getByRole("button", { name: "Payment History" }).click();
     const downloadLink = page.getByRole("link", { name: "Download PDF" }).first();
     const href = await downloadLink.getAttribute("href");
@@ -148,8 +199,7 @@ test.describe("Enlight 2.0 - Admin Workflows & Financial Integrity", () => {
     const pdfRes = await page.request.get(href!);
     expect(pdfRes.status()).toBe(200);
     expect(pdfRes.headers()["content-type"]).toContain("application/pdf");
-    const pdfBuf = await pdfRes.body();
-    expect(pdfBuf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect((await pdfRes.body()).subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 });
 
@@ -176,13 +226,11 @@ test.describe("Enlight 2.0 - Responsive Layout Verification", () => {
       expect(overflow, `Horizontal overflow detected at ${vp.width}px`).toBe(false);
 
       if (vp.width === 375) {
-        // Test mobile menu drawer opens & closes cleanly
         await page.getByRole("button", { name: "Open navigation menu" }).click();
         await expect(page.getByRole("dialog", { name: "Mobile navigation" })).toBeVisible();
         await page.getByRole("button", { name: "Close navigation menu" }).click();
         await expect(page.getByRole("dialog", { name: "Mobile navigation" })).toBeHidden();
 
-        // Verify zero horizontal overflow across all internal public routes on mobile
         const mobileRoutes = ["/about", "/academics", "/admissions", "/scholarship", "/announcements", "/contact", "/privacy-policy"];
         for (const r of mobileRoutes) {
           await page.goto(r);

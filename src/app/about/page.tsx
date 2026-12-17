@@ -88,10 +88,10 @@ export default async function AboutPage() {
               Academic Scope
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy">
-              Built for Classes VI–X (CBSE &amp; ASSEB)
+              Built for Classes VI–XII (CBSE, ASSEB &amp; Senior Secondary)
             </h2>
             <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-              We support students across middle school and secondary board years so they build durable subject mastery rather than relying on last-minute memorization.
+              We support students across middle school, secondary board years, and senior secondary streams so they build durable subject mastery rather than relying on last-minute memorization.
             </p>
             <div className="space-y-3 pt-2">
               <div className="p-4 rounded-xl bg-surface-soft border border-surface-border">
@@ -108,6 +108,14 @@ export default async function AboutPage() {
                 </h3>
                 <p className="text-xs sm:text-sm text-ink-secondary mt-1">
                   Structured syllabus coverage, regular assessments, and focused doubt-clearing for school and board examinations.
+                </p>
+              </div>
+              <div className="p-4 rounded-xl bg-surface-soft border border-surface-border">
+                <h3 className="font-heading font-bold text-navy text-sm">
+                  Classes XI – XII (Senior Secondary)
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-secondary mt-1">
+                  Stream-specific instruction and assessments tailored to administrator-configured Senior Secondary offerings.
                 </p>
               </div>
             </div>

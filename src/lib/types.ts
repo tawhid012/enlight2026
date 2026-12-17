@@ -47,10 +47,27 @@ export interface Subject {
   is_active: boolean;
 }
 
+export interface AcademicStream {
+  id: string;
+  name: string;
+  code: string;
+  description: string;
+  is_active: boolean;
+  sort_order: number;
+  subject_ids?: string[];
+}
+
+export interface StreamSubjectMapping {
+  stream_id: string;
+  programme_id: string;
+  subject_id: string;
+}
+
 export interface Batch {
   id: string;
   name: string;
   programme_id: string;
+  stream_id?: string | null;
   start_time: string; // HH:MM
   end_time: string;   // HH:MM
   class_days: string[];
@@ -69,6 +86,7 @@ export interface Student {
   student_code: string;
   full_name: string;
   programme_id: string | null;
+  stream_id?: string | null;
   class_label: string;
   school_name: string;
   guardian_name: string;
@@ -97,6 +115,7 @@ export interface AdmissionApplication {
   guardian_phone: string;
   guardian_email: string | null;
   preferred_batch_id: string | null;
+  stream_id?: string | null;
   message: string | null;
   guardian_consent: boolean;
   status: AdmissionStatus;
@@ -169,11 +188,17 @@ export interface ScholarshipExam {
   instructions: string;
   benefits: string;
   status: ScholarshipExamStatus;
+  registration_fee_paise: number;
+  upi_id: string;
+  upi_recipient_name: string;
+  upi_payment_note: string;
+  upi_recipient_confirmed: boolean;
   created_at: string;
   updated_at: string;
 }
 
 export type ScholarshipApplicationStatus = "submitted" | "verified" | "rejected";
+export type ScholarshipPaymentStatus = "pending_verification" | "verified" | "rejected";
 
 export interface ScholarshipApplication {
   id: string;
@@ -185,8 +210,16 @@ export interface ScholarshipApplication {
   current_school: string;
   guardian_name: string;
   guardian_phone: string;
+  whatsapp_number: string;
   guardian_email: string | null;
   address: string | null;
+  upi_transaction_ref: string;
+  payment_screenshot_url: string;
+  payment_status: ScholarshipPaymentStatus;
+  payment_verified_by: string | null;
+  payment_verified_at: string | null;
+  admit_card_number: string | null;
+  admit_card_generated_at: string | null;
   guardian_consent: boolean;
   status: ScholarshipApplicationStatus;
   is_walk_in: boolean;

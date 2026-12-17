@@ -4,6 +4,7 @@ import { isLocalTestMode, isSupabaseConfigured } from "./supabase/config";
 import { readLocalDb, writeLocalDb } from "./local-db";
 import type {
   AcademicProgramme,
+  AcademicStream,
   AdmissionApplication,
   Announcement,
   AuditLog,
@@ -16,6 +17,7 @@ import type {
   ScholarshipApplication,
   ScholarshipExam,
   ScholarshipPopupSettings,
+  StreamSubjectMapping,
   Student,
   Subject,
   WebsiteContentBundle,
@@ -35,6 +37,8 @@ function useSupabase() {
 export async function getPublicSiteData(): Promise<{
   institution: InstitutionSettings;
   programmes: AcademicProgramme[];
+  streams: AcademicStream[];
+  streamSubjects: StreamSubjectMapping[];
   subjects: Subject[];
   batches: Batch[];
   announcements: Announcement[];
@@ -50,6 +54,10 @@ export async function getPublicSiteData(): Promise<{
       programmes: db.academic_programmes
         .filter((p) => p.is_active)
         .sort((a, b) => a.sort_order - b.sort_order),
+      streams: (db.academic_streams ?? [])
+        .filter((s) => s.is_active)
+        .sort((a, b) => a.sort_order - b.sort_order),
+      streamSubjects: db.stream_subjects ?? [],
       subjects: db.subjects
         .filter((s) => s.is_active)
         .sort((a, b) => a.sort_order - b.sort_order),
@@ -87,6 +95,8 @@ export async function getPublicSiteData(): Promise<{
     examRes,
     popupRes,
     contentRes,
+    streamRes,
+    streamSubjRes,
   ] = await Promise.all([
     supabase.from("institution_settings").select("*").eq("id", 1).single(),
     supabase
@@ -118,6 +128,8 @@ export async function getPublicSiteData(): Promise<{
       .order("created_at", { ascending: false }),
     supabase.from("scholarship_popup_settings").select("*").eq("id", 1).single(),
     supabase.from("website_content").select("*"),
+    supabase.from("academic_streams").select("*").eq("is_active", true).order("sort_order"),
+    supabase.from("stream_subjects").select("*"),
   ]);
 
   const now = Date.now();
@@ -147,6 +159,8 @@ export async function getPublicSiteData(): Promise<{
       ...p,
       subject_ids: progSubjMap.get(p.id) ?? [],
     })),
+    streams: streamRes.data ?? [],
+    streamSubjects: streamSubjRes.data ?? [],
     subjects: subjRes.data ?? [],
     batches: (batchRes.data ?? []).map((b) => ({
       ...b,
@@ -180,6 +194,7 @@ export async function submitPublicAdmission(input: {
   guardian_phone: string;
   guardian_email?: string;
   preferred_batch_id?: string;
+  stream_id?: string;
   message?: string;
   guardian_consent: boolean;
   is_walk_in?: boolean;
@@ -202,6 +217,7 @@ export async function submitPublicAdmission(input: {
       guardian_phone: input.guardian_phone,
       guardian_email: input.guardian_email || null,
       preferred_batch_id: input.preferred_batch_id || null,
+      stream_id: input.stream_id || null,
       message: input.message || null,
       guardian_consent: input.guardian_consent,
       status: "new",
@@ -230,6 +246,7 @@ export async function submitPublicAdmission(input: {
       guardian_phone: input.guardian_phone,
       guardian_email: input.guardian_email || null,
       preferred_batch_id: input.preferred_batch_id || null,
+      stream_id: input.stream_id || null,
       message: input.message || null,
       guardian_consent: input.guardian_consent,
       status: "new",
@@ -250,8 +267,11 @@ export async function submitPublicScholarshipApplication(input: {
   current_school: string;
   guardian_name: string;
   guardian_phone: string;
+  whatsapp_number: string;
   guardian_email?: string;
   address?: string;
+  upi_transaction_ref: string;
+  payment_screenshot_url: string;
   guardian_consent: boolean;
   is_walk_in?: boolean;
 }): Promise<ScholarshipApplication> {
@@ -298,8 +318,16 @@ export async function submitPublicScholarshipApplication(input: {
       current_school: input.current_school,
       guardian_name: input.guardian_name,
       guardian_phone: input.guardian_phone,
+      whatsapp_number: input.whatsapp_number,
       guardian_email: input.guardian_email || null,
       address: input.address || null,
+      upi_transaction_ref: input.upi_transaction_ref,
+      payment_screenshot_url: input.payment_screenshot_url,
+      payment_status: "pending_verification",
+      payment_verified_by: null,
+      payment_verified_at: null,
+      admit_card_number: null,
+      admit_card_generated_at: null,
       guardian_consent: input.guardian_consent,
       status: "submitted",
       is_walk_in: Boolean(input.is_walk_in),
@@ -341,8 +369,12 @@ export async function submitPublicScholarshipApplication(input: {
       current_school: input.current_school,
       guardian_name: input.guardian_name,
       guardian_phone: input.guardian_phone,
+      whatsapp_number: input.whatsapp_number,
       guardian_email: input.guardian_email || null,
       address: input.address || null,
+      upi_transaction_ref: input.upi_transaction_ref,
+      payment_screenshot_url: input.payment_screenshot_url,
+      payment_status: "pending_verification",
       guardian_consent: input.guardian_consent,
       status: "submitted",
       is_walk_in: Boolean(input.is_walk_in),
@@ -386,6 +418,8 @@ export async function getAdminBundle() {
     reminders,
     commLogs,
     auditLogs,
+    streams,
+    streamSubjs,
   ] = await Promise.all([
     supabase.from("institution_settings").select("*").eq("id", 1).single(),
     supabase.from("academic_programmes").select("*").order("sort_order"),
@@ -403,6 +437,8 @@ export async function getAdminBundle() {
     supabase.from("reminder_settings").select("*").eq("id", 1).single(),
     supabase.from("communication_logs").select("*").order("sent_at", { ascending: false }).limit(100),
     supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(100),
+    supabase.from("academic_streams").select("*").order("sort_order"),
+    supabase.from("stream_subjects").select("*"),
   ]);
 
   const fallback = (await import("./local-db")).getInitialVerifiedDatabase();
@@ -412,6 +448,8 @@ export async function getAdminBundle() {
   return {
     institution_settings: inst.data ?? fallback.institution_settings,
     academic_programmes: progs.data ?? [],
+    academic_streams: streams.data ?? [],
+    stream_subjects: streamSubjs.data ?? [],
     subjects: subjs.data ?? [],
     batches: batches.data ?? [],
     students: students.data ?? [],

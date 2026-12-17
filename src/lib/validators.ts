@@ -2,9 +2,19 @@ import { z } from "zod";
 
 const phoneRegex = /^(\+91[\s-]?)?[6-9]\d{9}$/;
 
+export const SUPPORTED_CLASSES = [
+  "Class VI",
+  "Class VII",
+  "Class VIII",
+  "Class IX",
+  "Class X",
+  "Class XI",
+  "Class XII",
+] as const;
+
 export const admissionApplicationSchema = z.object({
   student_name: z.string().trim().min(2, "Student's full name is required").max(120),
-  class_applying_for: z.enum(["Class VI", "Class VII", "Class VIII", "Class IX", "Class X"]),
+  class_applying_for: z.enum(SUPPORTED_CLASSES),
   current_school: z.string().trim().min(2, "Current school name is required").max(160),
   guardian_name: z.string().trim().min(2, "Guardian's full name is required").max(120),
   guardian_phone: z
@@ -18,6 +28,7 @@ export const admissionApplicationSchema = z.object({
     .optional()
     .or(z.literal("")),
   preferred_batch_id: z.string().uuid().optional().or(z.literal("")),
+  stream_id: z.string().uuid().optional().or(z.literal("")),
   message: z.string().trim().max(1000).optional().or(z.literal("")),
   guardian_consent: z
     .boolean()
@@ -31,13 +42,17 @@ export const scholarshipApplicationSchema = z.object({
   exam_id: z.string().min(1, "Examination selection is required"),
   student_name: z.string().trim().min(2, "Student's full name is required").max(120),
   current_class: z.string().trim().min(1, "Current class is required").max(40),
-  applying_class: z.enum(["Class VI", "Class VII", "Class VIII", "Class IX", "Class X"]),
+  applying_class: z.enum(SUPPORTED_CLASSES),
   current_school: z.string().trim().min(2, "Current school name is required").max(160),
   guardian_name: z.string().trim().min(2, "Guardian's full name is required").max(120),
   guardian_phone: z
     .string()
     .trim()
     .regex(phoneRegex, "Enter a valid 10-digit Indian mobile number"),
+  whatsapp_number: z
+    .string()
+    .trim()
+    .regex(phoneRegex, "Enter a valid 10-digit WhatsApp number"),
   guardian_email: z
     .string()
     .trim()
@@ -45,6 +60,16 @@ export const scholarshipApplicationSchema = z.object({
     .optional()
     .or(z.literal("")),
   address: z.string().trim().max(300).optional().or(z.literal("")),
+  upi_transaction_ref: z
+    .string()
+    .trim()
+    .min(4, "UPI transaction reference / UTR is required")
+    .max(80),
+  payment_screenshot_url: z
+    .string()
+    .trim()
+    .min(1, "Payment screenshot upload is required")
+    .max(500),
   guardian_consent: z
     .boolean()
     .refine((v) => v === true, {
@@ -107,6 +132,11 @@ export const scholarshipExamSchema = z.object({
   instructions: z.string().trim().max(2000).default(""),
   benefits: z.string().trim().max(1000).default(""),
   status: z.enum(["draft", "registration_open", "registration_closed", "completed", "archived"]),
+  registration_fee_paise: z.number().int().min(0).max(1000000).default(5000),
+  upi_id: z.string().trim().min(3).max(120).default("8011422499-3@ybl"),
+  upi_recipient_name: z.string().trim().min(2).max(120).default("Enlight Coaching Centre"),
+  upi_payment_note: z.string().trim().min(2).max(120).default("Scholarship Registration"),
+  upi_recipient_confirmed: z.boolean().default(false),
 });
 
 export const popupSettingsSchema = z.object({

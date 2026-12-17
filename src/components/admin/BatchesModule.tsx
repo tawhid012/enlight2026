@@ -16,6 +16,11 @@ const ALL_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export function BatchesModule({ data, onRefresh, onNotify }: BatchesModuleProps) {
   const [showCreate, setShowCreate] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [newSubject, setNewSubject] = useState({ name: "", code: "", description: "" });
+  const [selectedStreamId, setSelectedStreamId] = useState(data.academic_streams?.[0]?.id ?? "");
+  const [selectedSeniorProgId, setSelectedSeniorProgId] = useState(
+    data.academic_programmes.find((p) => p.class_code === "XI")?.id ?? ""
+  );
   const [form, setForm] = useState({
     name: "",
     programme_id: data.academic_programmes[0]?.id ?? "",
@@ -77,6 +82,72 @@ export function BatchesModule({ data, onRefresh, onNotify }: BatchesModuleProps)
       return;
     }
     onNotify("success", "Batch archived.");
+    await onRefresh();
+  };
+
+  const handleToggleStream = async (streamId: string, is_active: boolean) => {
+    const st = data.academic_streams.find((s) => s.id === streamId);
+    if (!st) return;
+    const res = await fetch("/api/admin/academics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "save_stream",
+        ...st,
+        is_active,
+      }),
+    });
+    if (!res.ok) {
+      onNotify("error", "Failed to update stream status.");
+      return;
+    }
+    onNotify("success", `${st.name} stream ${is_active ? "enabled" : "disabled"}.`);
+    await onRefresh();
+  };
+
+  const handleAddSubject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await fetch("/api/admin/academics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "create_subject", ...newSubject }),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      onNotify("error", json.error || "Failed to add subject.");
+      return;
+    }
+    onNotify("success", `Added subject ${json.subject.name}.`);
+    setNewSubject({ name: "", code: "", description: "" });
+    await onRefresh();
+  };
+
+  const handleToggleStreamSubject = async (subjectId: string) => {
+    if (!selectedStreamId || !selectedSeniorProgId) return;
+    const currentIds = (data.stream_subjects ?? [])
+      .filter(
+        (m) => m.stream_id === selectedStreamId && m.programme_id === selectedSeniorProgId
+      )
+      .map((m) => m.subject_id);
+    const nextIds = currentIds.includes(subjectId)
+      ? currentIds.filter((id) => id !== subjectId)
+      : [...currentIds, subjectId];
+
+    const res = await fetch("/api/admin/academics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "update_stream_subjects",
+        stream_id: selectedStreamId,
+        programme_id: selectedSeniorProgId,
+        subject_ids: nextIds,
+      }),
+    });
+    if (!res.ok) {
+      onNotify("error", "Failed to update stream subjects.");
+      return;
+    }
+    onNotify("success", "Senior Secondary stream subjects updated.");
     await onRefresh();
   };
 
@@ -202,6 +273,126 @@ export function BatchesModule({ data, onRefresh, onNotify }: BatchesModuleProps)
             </div>
           );
         })}
+      </div>
+
+      {/* Senior Secondary Streams & Subjects Configuration (Classes XI & XII) */}
+      <div className="bg-white border border-surface-border rounded-lg p-6 space-y-5 text-xs">
+        <div className="border-b border-surface-border pb-3">
+          <h2 className="font-heading text-base font-semibold text-navy">
+            Senior Secondary Streams &amp; Subjects (Classes XI &amp; XII)
+          </h2>
+          <p className="text-ink-secondary mt-0.5">
+            Only active streams and mapped subjects are displayed on the public website and admission forms.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {(data.academic_streams ?? []).map((st) => (
+            <label
+              key={st.id}
+              className="p-3.5 rounded border border-surface-border bg-surface-soft flex items-start gap-2.5 cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                checked={st.is_active}
+                onChange={(e) => handleToggleStream(st.id, e.target.checked)}
+                className="mt-0.5"
+              />
+              <div>
+                <p className="font-semibold text-navy">{st.name}</p>
+                <p className="text-[11px] text-ink-secondary">{st.description}</p>
+              </div>
+            </label>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+          <div className="space-y-3">
+            <h3 className="font-heading font-semibold text-navy">
+              Map Subjects to Stream &amp; Class
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <select
+                value={selectedStreamId}
+                onChange={(e) => setSelectedStreamId(e.target.value)}
+                className="px-3 py-2 rounded border border-surface-border bg-white"
+              >
+                {(data.academic_streams ?? []).map((st) => (
+                  <option key={st.id} value={st.id}>{st.name}</option>
+                ))}
+              </select>
+              <select
+                value={selectedSeniorProgId}
+                onChange={(e) => setSelectedSeniorProgId(e.target.value)}
+                className="px-3 py-2 rounded border border-surface-border bg-white"
+              >
+                {data.academic_programmes
+                  .filter((p) => p.class_code === "XI" || p.class_code === "XII")
+                  .map((p) => (
+                    <option key={p.id} value={p.id}>{p.class_label}</option>
+                  ))}
+              </select>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {data.subjects.map((sub) => {
+                const mapped = (data.stream_subjects ?? []).some(
+                  (m) =>
+                    m.stream_id === selectedStreamId &&
+                    m.programme_id === selectedSeniorProgId &&
+                    m.subject_id === sub.id
+                );
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => handleToggleStreamSubject(sub.id)}
+                    className={`px-3 py-1.5 rounded border font-medium transition-colors ${
+                      mapped
+                        ? "bg-navy text-white border-navy"
+                        : "bg-white text-ink-secondary border-surface-border hover:border-navy"
+                    }`}
+                  >
+                    {sub.name} ({sub.code})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <form onSubmit={handleAddSubject} className="space-y-3 border-t lg:border-t-0 lg:border-l border-surface-border pt-4 lg:pt-0 lg:pl-6">
+            <h3 className="font-heading font-semibold text-navy">
+              Add New Subject (e.g., Physics, Accountancy)
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                required
+                placeholder="Subject Name"
+                value={newSubject.name}
+                onChange={(e) => setNewSubject({ ...newSubject, name: e.target.value })}
+                className="px-3 py-2 rounded border border-surface-border"
+              />
+              <input
+                required
+                placeholder="Code (e.g., PHY)"
+                value={newSubject.code}
+                onChange={(e) => setNewSubject({ ...newSubject, code: e.target.value })}
+                className="px-3 py-2 rounded border border-surface-border font-mono"
+              />
+            </div>
+            <input
+              placeholder="Short description (Optional)"
+              value={newSubject.description}
+              onChange={(e) => setNewSubject({ ...newSubject, description: e.target.value })}
+              className="w-full px-3 py-2 rounded border border-surface-border"
+            />
+            <button
+              type="submit"
+              className="px-4 py-2 rounded bg-navy text-white font-medium"
+            >
+              Add Subject
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

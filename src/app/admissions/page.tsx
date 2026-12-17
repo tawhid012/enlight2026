@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Admissions",
   description:
-    "Apply for admission to Enlight Coaching Centre for Classes VI–X in Hailakandi, Assam.",
+    "Apply for admission to Enlight Coaching Centre for Classes VI–XII in Hailakandi, Assam.",
   alternates: { canonical: "/admissions" },
 };
 
@@ -20,7 +20,7 @@ export default async function AdmissionsPage({
   searchParams: Promise<{ class?: string }>;
 }) {
   const sp = await searchParams;
-  const { batches, institution, content } = await getPublicSiteData();
+  const { batches, streams, institution, content } = await getPublicSiteData();
 
   const steps = [
     { step: "01", title: "Submit Application", desc: "Fill out the online admission form with guardian consent." },
@@ -76,6 +76,7 @@ export default async function AdmissionsPage({
             </p>
             <AdmissionForm
               batches={batches}
+              streams={streams}
               defaultClass={sp.class}
               admissionsOpen={content.admissions_status.isOpen}
             />
@@ -89,7 +90,7 @@ export default async function AdmissionsPage({
               <ul className="space-y-2 text-xs sm:text-sm text-blue-100">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-enlight-gold shrink-0" />
-                  <span>Students entering Classes VI to X</span>
+                  <span>Students entering Classes VI to XII</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-enlight-gold shrink-0" />

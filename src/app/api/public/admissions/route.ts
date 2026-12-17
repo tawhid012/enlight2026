@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
       guardian_phone: parsed.data.guardian_phone,
       guardian_email: parsed.data.guardian_email || undefined,
       preferred_batch_id: parsed.data.preferred_batch_id || undefined,
+      stream_id: parsed.data.stream_id || undefined,
       message: parsed.data.message || undefined,
       guardian_consent: parsed.data.guardian_consent,
     });

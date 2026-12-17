@@ -16,10 +16,10 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
         <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <p className="font-heading font-bold text-white text-base">
-              Academic Session {institution.academic_session} • Classes VI–X
+              Academic Session {institution.academic_session} • Classes VI–XII
             </p>
             <p className="text-xs text-blue-100/90 mt-0.5">
-              CBSE &amp; ASSEB Coaching in Hailakandi, Assam
+              CBSE, ASSEB &amp; Senior Secondary Coaching in Hailakandi, Assam
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -60,7 +60,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
                   {institution.institution_name}
                 </span>
                 <span className="block text-[11px] font-heading font-bold uppercase tracking-wider text-enlight-gold">
-                  Classes VI–X • Hailakandi
+                  Classes VI–XII • Hailakandi
                 </span>
               </div>
             </div>
@@ -108,7 +108,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
             <ul className="space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link href="/academics" className="hover:text-white transition-colors">
-                  Programmes (VI–X)
+                  Programmes (VI–XII)
                 </Link>
               </li>
               <li>

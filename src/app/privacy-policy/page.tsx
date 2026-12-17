@@ -55,7 +55,7 @@ export default async function PrivacyPolicyPage() {
               3. Protection of Minor Student Records
             </h2>
             <p>
-              Enlight Coaching Centre serves students in Classes VI–X. Student records, guardian phone numbers, and fee ledgers are strictly private, protected by server-side access controls and database Row Level Security, and accessible only to authorized institution administrators. Student data is never published publicly or sold to third parties.
+              Enlight Coaching Centre serves students in Classes VI–XII. Student records, guardian phone numbers, and fee ledgers are strictly private, protected by server-side access controls and database Row Level Security, and accessible only to authorized institution administrators. Student data is never published publicly or sold to third parties.
             </p>
           </div>
           <div>

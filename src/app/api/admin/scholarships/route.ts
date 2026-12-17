@@ -4,6 +4,7 @@ import {
   updatePopupSettings,
   updateScholarshipApplicationStatus,
   upsertScholarshipExam,
+  verifyScholarshipPayment,
 } from "@/lib/admin-mutations";
 import { popupSettingsSchema, scholarshipApplicationSchema, scholarshipExamSchema } from "@/lib/validators";
 import { submitPublicScholarshipApplication } from "@/lib/repository";
@@ -76,6 +77,19 @@ export async function PATCH(req: NextRequest) {
         admin,
         body.id,
         body.status,
+        body.admin_notes
+      );
+      return NextResponse.json({ application: updated });
+    }
+
+    if (body?.action === "verify_payment") {
+      if (!body.id || !["verified", "rejected"].includes(body.decision)) {
+        return NextResponse.json({ error: "Valid id and decision required." }, { status: 400 });
+      }
+      const updated = await verifyScholarshipPayment(
+        admin,
+        body.id,
+        body.decision,
         body.admin_notes
       );
       return NextResponse.json({ application: updated });

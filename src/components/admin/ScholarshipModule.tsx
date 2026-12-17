@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Download, Eye, Plus, Search, Upload, X } from "lucide-react";
+import { Check, Download, ExternalLink, Eye, FileText, Plus, Search, Upload, X } from "lucide-react";
 import type { LocalDatabase } from "@/lib/local-db";
-import type { ScholarshipApplicationStatus, ScholarshipExam } from "@/lib/types";
-import { buildCsv, formatDateIST } from "@/lib/utils";
+import type { ScholarshipExam, ScholarshipPaymentStatus } from "@/lib/types";
+import { buildCsv, formatDateIST, paiseFromRupees, rupeesFromPaise } from "@/lib/utils";
 
 interface ScholarshipModuleProps {
   data: LocalDatabase;
@@ -32,6 +32,11 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
     benefits: "",
     instructions: "",
     status: "draft" as ScholarshipExam["status"],
+    registration_fee_rupees: "50",
+    upi_id: "8011422499-3@ybl",
+    upi_recipient_name: "Enlight Coaching Centre",
+    upi_payment_note: "Scholarship Registration",
+    upi_recipient_confirmed: false,
   });
 
   const [popup, setPopup] = useState({ ...data.scholarship_popup_settings });
@@ -56,6 +61,7 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...examForm,
+          registration_fee_paise: paiseFromRupees(Number(examForm.registration_fee_rupees || 0)),
           registration_deadline: examForm.registration_deadline || null,
           exam_datetime: examForm.exam_datetime || null,
         }),
@@ -87,17 +93,26 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
     await onRefresh();
   };
 
-  const handleAppStatus = async (id: string, status: ScholarshipApplicationStatus) => {
+  const handleVerifyPayment = async (
+    id: string,
+    decision: ScholarshipPaymentStatus
+  ) => {
     const res = await fetch("/api/admin/scholarships", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "application_status", id, status }),
+      body: JSON.stringify({ action: "verify_payment", id, decision }),
     });
+    const json = await res.json();
     if (!res.ok) {
-      onNotify("error", "Failed to update application.");
+      onNotify("error", json.error || "Failed to update payment verification.");
       return;
     }
-    onNotify("success", "Scholarship application updated.");
+    onNotify(
+      "success",
+      decision === "verified"
+        ? `Payment verified! Admit Card ${json.application.admit_card_number} generated.`
+        : "Payment rejected."
+    );
     await onRefresh();
   };
 
@@ -255,6 +270,28 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
                   <label className="block font-medium mb-1">Venue</label>
                   <input value={examForm.venue} onChange={(e) => setExamForm({ ...examForm, venue: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
                 </div>
+                <div>
+                  <label className="block font-medium mb-1">Registration Fee (INR)</label>
+                  <input type="number" min="0" value={examForm.registration_fee_rupees} onChange={(e) => setExamForm({ ...examForm, registration_fee_rupees: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">UPI ID</label>
+                  <input value={examForm.upi_id} onChange={(e) => setExamForm({ ...examForm, upi_id: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border font-mono" />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">UPI Recipient Name</label>
+                  <input value={examForm.upi_recipient_name} onChange={(e) => setExamForm({ ...examForm, upi_recipient_name: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+                </div>
+                <div>
+                  <label className="block font-medium mb-1">UPI Payment Note</label>
+                  <input value={examForm.upi_payment_note} onChange={(e) => setExamForm({ ...examForm, upi_payment_note: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="flex items-center gap-2">
+                    <input type="checkbox" checked={examForm.upi_recipient_confirmed} onChange={(e) => setExamForm({ ...examForm, upi_recipient_confirmed: e.target.checked })} />
+                    <span>I confirm the registered UPI recipient name above matches the actual bank/UPI account.</span>
+                  </label>
+                </div>
               </div>
               <div className="flex justify-end gap-2">
                 <button type="button" onClick={() => setShowCreateExam(false)} className="px-4 py-2 rounded border border-surface-border">Cancel</button>
@@ -270,8 +307,13 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
                   <h3 className="font-heading text-base font-semibold text-navy">{ex.title}</h3>
                   <p className="text-xs text-ink-secondary mt-1">{ex.short_description}</p>
                   <p className="text-xs text-ink-secondary mt-2">
-                    Eligible: {ex.eligible_classes} • Deadline: {ex.registration_deadline ? formatDateIST(ex.registration_deadline) : "Not set"}
+                    Eligible: {ex.eligible_classes} • Fee: ₹{rupeesFromPaise(ex.registration_fee_paise)} • UPI: <span className="font-mono">{ex.upi_id}</span> • Deadline: {ex.registration_deadline ? formatDateIST(ex.registration_deadline) : "Not set"}
                   </p>
+                  {!ex.upi_recipient_confirmed && ex.registration_fee_paise > 0 && (
+                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2.5 py-1 mt-2 inline-block">
+                      Confirm registered UPI recipient name before live payment collection.
+                    </p>
+                  )}
                 </div>
                 <select
                   value={ex.status}
@@ -321,37 +363,105 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
                   <th className="px-4 py-3 font-semibold">Code</th>
                   <th className="px-4 py-3 font-semibold">Student</th>
                   <th className="px-4 py-3 font-semibold">Class &amp; School</th>
-                  <th className="px-4 py-3 font-semibold">Guardian</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
+                  <th className="px-4 py-3 font-semibold">Guardian &amp; WhatsApp</th>
+                  <th className="px-4 py-3 font-semibold">UPI Payment Proof</th>
+                  <th className="px-4 py-3 font-semibold">Verification &amp; Admit Card</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-surface-border">
                 {filteredApps.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-ink-secondary">
+                    <td colSpan={6} className="px-4 py-8 text-center text-ink-secondary">
                       No scholarship applications yet.
                     </td>
                   </tr>
                 ) : (
-                  filteredApps.map((a) => (
-                    <tr key={a.id}>
-                      <td className="px-4 py-3 font-mono text-navy">{a.application_code}</td>
-                      <td className="px-4 py-3 font-medium">{a.student_name}</td>
-                      <td className="px-4 py-3">{a.applying_class} • {a.current_school}</td>
-                      <td className="px-4 py-3">{a.guardian_name} ({a.guardian_phone})</td>
-                      <td className="px-4 py-3">
-                        <select
-                          value={a.status}
-                          onChange={(e) => handleAppStatus(a.id, e.target.value as ScholarshipApplicationStatus)}
-                          className="px-2 py-1 rounded border border-surface-border bg-white text-xs capitalize"
-                        >
-                          <option value="submitted">Submitted</option>
-                          <option value="verified">Verified</option>
-                          <option value="rejected">Rejected</option>
-                        </select>
-                      </td>
-                    </tr>
-                  ))
+                  filteredApps.map((a) => {
+                    const waDigits = (a.whatsapp_number || a.guardian_phone).replace(/\D/g, "").slice(-10);
+                    const waText = encodeURIComponent(
+                      `Hello ${a.guardian_name}, your scholarship registration (${a.application_code}) for ${a.student_name} is verified! Admit Card No: ${a.admit_card_number}. Please find the PDF admit card attached. - Enlight Coaching Centre`
+                    );
+                    return (
+                      <tr key={a.id}>
+                        <td className="px-4 py-3 font-mono text-navy">{a.application_code}</td>
+                        <td className="px-4 py-3 font-medium">{a.student_name}</td>
+                        <td className="px-4 py-3">{a.applying_class} • {a.current_school}</td>
+                        <td className="px-4 py-3">
+                          <div>{a.guardian_name}</div>
+                          <div className="text-ink-secondary">WA: {a.whatsapp_number || a.guardian_phone}</div>
+                        </td>
+                        <td className="px-4 py-3 space-y-1">
+                          <div className="font-mono text-[11px] text-navy">Ref: {a.upi_transaction_ref || "—"}</div>
+                          {a.payment_screenshot_url && (
+                            <a
+                              href={a.payment_screenshot_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-enlight-blue hover:underline font-medium"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                              <span>View Screenshot</span>
+                            </a>
+                          )}
+                        </td>
+                        <td className="px-4 py-3 space-y-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`px-2 py-0.5 rounded text-[11px] font-medium capitalize border ${
+                                a.payment_status === "verified"
+                                  ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                                  : a.payment_status === "rejected"
+                                  ? "bg-red-50 text-red-800 border-red-200"
+                                  : "bg-amber-50 text-amber-800 border-amber-200"
+                              }`}
+                            >
+                              {a.payment_status.replace("_", " ")}
+                            </span>
+                            {a.payment_status !== "verified" && (
+                              <button
+                                type="button"
+                                onClick={() => handleVerifyPayment(a.id, "verified")}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-navy text-white text-[11px] font-medium"
+                              >
+                                <Check className="w-3 h-3" />
+                                <span>Approve &amp; Issue Admit Card</span>
+                              </button>
+                            )}
+                            {a.payment_status === "pending_verification" && (
+                              <button
+                                type="button"
+                                onClick={() => handleVerifyPayment(a.id, "rejected")}
+                                className="px-2 py-0.5 rounded border border-red-200 text-red-700 text-[11px]"
+                              >
+                                Reject
+                              </button>
+                            )}
+                          </div>
+                          {a.admit_card_number && (
+                            <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                              <span className="font-mono text-navy font-semibold">{a.admit_card_number}</span>
+                              <a
+                                href={`/api/admin/scholarships/admit-card/${a.id}`}
+                                className="inline-flex items-center gap-1 text-enlight-blue hover:underline font-medium"
+                              >
+                                <FileText className="w-3 h-3" />
+                                <span>Download Admit Card</span>
+                              </a>
+                              <a
+                                href={`https://wa.me/91${waDigits}?text=${waText}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-emerald-700 hover:underline font-medium"
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                                <span>Share on WhatsApp</span>
+                              </a>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>

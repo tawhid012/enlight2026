@@ -167,7 +167,7 @@ export function AdmissionsModule({ data, onRefresh, onNotify }: AdmissionsModule
             <div>
               <label className="block font-medium mb-1">Class Applying For *</label>
               <select value={walkIn.class_applying_for} onChange={(e) => setWalkIn({ ...walkIn, class_applying_for: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border bg-white">
-                {["Class VI", "Class VII", "Class VIII", "Class IX", "Class X"].map((c) => <option key={c} value={c}>{c}</option>)}
+                {["Class VI", "Class VII", "Class VIII", "Class IX", "Class X", "Class XI", "Class XII"].map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
