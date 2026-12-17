@@ -523,16 +523,70 @@ export function ScholarshipModule({ data, onRefresh, onNotify }: ScholarshipModu
               <label className="block font-medium mb-1">Description</label>
               <textarea required rows={2} value={popup.description} onChange={(e) => setPopup({ ...popup, description: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
             </div>
-            <div className="sm:col-span-2">
-              <label className="block font-medium mb-1">Promotional Poster Image</label>
-              <div className="flex flex-wrap items-center gap-3">
-                <input value={popup.poster_url} onChange={(e) => setPopup({ ...popup, poster_url: e.target.value })} className="flex-1 min-w-[200px] px-3 py-2 rounded border border-surface-border" />
-                <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-surface-border bg-surface-soft hover:bg-slate-200 cursor-pointer font-medium">
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>Upload Poster</span>
-                  <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePosterUpload} className="hidden" />
-                </label>
-              </div>
+            <div className="sm:col-span-2 space-y-3">
+              <label className="block font-medium">Promotional Poster Image</label>
+              {popup.poster_url ? (
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3 rounded border border-surface-border bg-surface-soft">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={popup.poster_url}
+                    alt="Current Scholarship Poster"
+                    className="w-24 h-28 object-contain rounded border border-surface-border bg-white shrink-0"
+                  />
+                  <div className="space-y-2 flex-1 min-w-0">
+                    <p className="text-[11px] text-ink-secondary truncate">
+                      Current image: <span className="font-mono text-navy">{popup.poster_url}</span>
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-surface-border bg-white hover:bg-slate-100 cursor-pointer font-medium text-navy">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>Replace Poster</span>
+                        <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePosterUpload} className="hidden" />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setPopup({ ...popup, poster_url: "" })}
+                        className="px-3 py-1.5 rounded border border-red-200 bg-white text-red-700 hover:bg-red-50 font-medium"
+                      >
+                        Remove Image
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="p-4 rounded border border-dashed border-surface-border bg-surface-soft flex items-center justify-between gap-3">
+                  <span className="text-ink-secondary">No poster image set (text-only campaign).</span>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-surface-border bg-white hover:bg-slate-100 cursor-pointer font-medium text-navy">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload Poster</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePosterUpload} className="hidden" />
+                  </label>
+                </div>
+              )}
+              <input
+                value={popup.poster_url}
+                onChange={(e) => setPopup({ ...popup, poster_url: e.target.value })}
+                placeholder="Or paste image URL (leave blank for no poster)"
+                className="w-full px-3 py-2 rounded border border-surface-border font-mono text-[11px]"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Display Start Date (Optional)</label>
+              <input
+                type="datetime-local"
+                value={popup.start_at ? popup.start_at.slice(0, 16) : ""}
+                onChange={(e) => setPopup({ ...popup, start_at: e.target.value ? new Date(e.target.value).toISOString() : null })}
+                className="w-full px-3 py-2 rounded border border-surface-border"
+              />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Display End Date (Optional)</label>
+              <input
+                type="datetime-local"
+                value={popup.end_at ? popup.end_at.slice(0, 16) : ""}
+                onChange={(e) => setPopup({ ...popup, end_at: e.target.value ? new Date(e.target.value).toISOString() : null })}
+                className="w-full px-3 py-2 rounded border border-surface-border"
+              />
             </div>
           </div>
 

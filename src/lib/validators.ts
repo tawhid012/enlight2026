@@ -144,7 +144,7 @@ export const scholarshipExamSchema = z.object({
 export const popupSettingsSchema = z.object({
   is_enabled: z.boolean(),
   exam_id: z.string().nullable().optional(),
-  poster_url: z.string().trim().min(1),
+  poster_url: z.string().trim().max(500).default(""),
   title: z.string().trim().min(2).max(140),
   description: z.string().trim().min(2).max(400),
   cta_label: z.string().trim().min(2).max(60),
