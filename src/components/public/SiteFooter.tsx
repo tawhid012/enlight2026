@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { InstitutionSettings, WebsiteSocialLinks } from "@/lib/types";
 
 interface SiteFooterProps {
@@ -11,30 +11,69 @@ interface SiteFooterProps {
 export function SiteFooter({ institution, social }: SiteFooterProps) {
   return (
     <footer className="bg-navy text-slate-200 border-t-4 border-enlight-gold">
+      {/* Top Institutional Action Strip */}
+      <div className="bg-gradient-to-r from-royal to-navy border-b border-white/10">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <p className="font-heading font-bold text-white text-base">
+              Academic Session {institution.academic_session} • Classes VI–X
+            </p>
+            <p className="text-xs text-blue-100/90 mt-0.5">
+              CBSE &amp; ASSEB Coaching in Hailakandi, Assam
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href="/admissions"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-enlight-gold hover:bg-yellow-300 text-navy text-xs font-heading font-bold transition-colors"
+            >
+              <span>Apply for Admission</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/scholarship"
+              className="inline-flex items-center px-4 py-2 rounded-full border border-white/25 hover:bg-white/10 text-white text-xs font-heading font-semibold transition-colors"
+            >
+              Scholarship Test
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Footer Body */}
       <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
-          {/* Brand */}
+          {/* Brand & Timings Summary */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-3.5 mb-4">
-              <Image
-                src={institution.logo_url || "/images/enlight-logo.png"}
-                alt={`${institution.institution_name} Logo`}
-                width={48}
-                height={48}
-                className="w-12 h-12 rounded-lg object-cover bg-white border border-navy-700"
-              />
+              <div className="p-0.5 rounded-xl bg-gradient-to-br from-enlight-gold to-white">
+                <Image
+                  src={institution.logo_url || "/images/enlight-logo.png"}
+                  alt={`${institution.institution_name} Logo`}
+                  width={52}
+                  height={52}
+                  className="w-12 h-12 rounded-[10px] object-cover bg-white"
+                />
+              </div>
               <div>
-                <span className="block font-heading font-bold text-white text-base tracking-tight">
+                <span className="block font-heading font-extrabold text-white text-lg tracking-tight">
                   {institution.institution_name}
                 </span>
-                <span className="block text-[11px] font-medium text-enlight-gold">
-                  Classes VI–X • Hailakandi, Assam
+                <span className="block text-[11px] font-heading font-bold uppercase tracking-wider text-enlight-gold">
+                  Classes VI–X • Hailakandi
                 </span>
               </div>
             </div>
             <p className="text-sm text-blue-100/80 leading-relaxed max-w-sm">
               {institution.tagline}
             </p>
+            <div className="mt-5 p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-blue-100 space-y-1 max-w-sm">
+              <p className="font-heading font-bold text-enlight-gold flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" />
+                <span>Batch Hours</span>
+              </p>
+              <p>Morning: 7:00 AM – 9:00 AM &nbsp;|&nbsp; Evening: 3:00 PM – 5:00 PM</p>
+            </div>
             {(social?.facebookUrl || social?.instagramUrl) && (
               <div className="flex gap-5 mt-5 text-xs">
                 {social.facebookUrl && (
@@ -63,10 +102,10 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
           {/* Academic Navigation */}
           <div className="md:col-span-2">
-            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
+            <h3 className="font-heading font-bold text-enlight-gold text-xs uppercase tracking-wider pb-2 mb-4 border-b border-white/10">
               Academics
             </h3>
-            <ul className="space-y-2.5 text-sm text-blue-100/80">
+            <ul className="space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link href="/academics" className="hover:text-white transition-colors">
                   Programmes (VI–X)
@@ -92,10 +131,10 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
           {/* Admissions & Notices */}
           <div className="md:col-span-3">
-            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
+            <h3 className="font-heading font-bold text-enlight-gold text-xs uppercase tracking-wider pb-2 mb-4 border-b border-white/10">
               Admissions &amp; Notices
             </h3>
-            <ul className="space-y-2.5 text-sm text-blue-100/80">
+            <ul className="space-y-2.5 text-sm text-blue-100/85">
               <li>
                 <Link href="/admissions" className="hover:text-white transition-colors">
                   Apply for Admission
@@ -121,26 +160,32 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
           {/* Contact */}
           <div className="md:col-span-3">
-            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
+            <h3 className="font-heading font-bold text-enlight-gold text-xs uppercase tracking-wider pb-2 mb-4 border-b border-white/10">
               Contact
             </h3>
-            <ul className="space-y-3 text-sm text-blue-100/80">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-enlight-gold shrink-0 mt-0.5" />
+            <ul className="space-y-3.5 text-sm text-blue-100/85">
+              <li className="flex items-start gap-3">
+                <span className="w-7 h-7 rounded-lg bg-white/10 text-enlight-gold flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5" />
+                </span>
                 <span className="leading-relaxed">{institution.address}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-enlight-gold shrink-0" />
+              <li className="flex items-center gap-3">
+                <span className="w-7 h-7 rounded-lg bg-white/10 text-enlight-gold flex items-center justify-center shrink-0">
+                  <Phone className="w-3.5 h-3.5" />
+                </span>
                 <a
                   href={`tel:${institution.phone_primary.replace(/\s+/g, "")}`}
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white font-medium transition-colors"
                 >
                   {institution.phone_primary}
                 </a>
               </li>
               {institution.email && (
-                <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-enlight-gold shrink-0" />
+                <li className="flex items-center gap-3">
+                  <span className="w-7 h-7 rounded-lg bg-white/10 text-enlight-gold flex items-center justify-center shrink-0">
+                    <Mail className="w-3.5 h-3.5" />
+                  </span>
                   <a
                     href={`mailto:${institution.email}`}
                     className="hover:text-white transition-colors"
@@ -152,8 +197,11 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 pt-6 border-t border-navy-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/70">
+      {/* Bottom Bar */}
+      <div className="bg-navy-900 border-t border-white/10">
+        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/75">
           <p>
             © {new Date().getFullYear()} {institution.institution_name}. All rights reserved.
           </p>
