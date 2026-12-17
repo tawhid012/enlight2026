@@ -36,25 +36,28 @@ export async function POST(req: NextRequest) {
     }
 
     const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
-    const fileName = `proofs/upi-${crypto.randomUUID()}.${ext}`;
+    const baseName = `upi-${crypto.randomUUID()}.${ext}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
 
     if (isSupabaseConfigured()) {
       const supabase = createServiceRoleClient()!;
+      const storagePath = `proofs/${baseName}`;
       const { error } = await supabase.storage
-        .from("public-media")
-        .upload(fileName, bytes, { contentType: file.type, upsert: false });
+        .from("private-documents")
+        .upload(storagePath, bytes, { contentType: file.type, upsert: false });
       if (error) throw new Error(error.message);
-      const { data } = supabase.storage.from("public-media").getPublicUrl(fileName);
-      return NextResponse.json({ url: data.publicUrl });
+      return NextResponse.json({
+        url: `/api/admin/scholarships/proof?file=${encodeURIComponent(baseName)}`,
+      });
     }
 
     if (isLocalTestMode()) {
-      const uploadDir = path.join(process.cwd(), "public", "uploads", "proofs");
+      const uploadDir = path.join(process.cwd(), ".next", "private-uploads", "proofs");
       if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-      const baseName = path.basename(fileName);
       fs.writeFileSync(path.join(uploadDir, baseName), bytes);
-      return NextResponse.json({ url: `/uploads/proofs/${baseName}` });
+      return NextResponse.json({
+        url: `/api/admin/scholarships/proof?file=${encodeURIComponent(baseName)}`,
+      });
     }
 
     return NextResponse.json({ error: "Storage not configured." }, { status: 503 });

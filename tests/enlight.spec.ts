@@ -18,6 +18,7 @@ test.describe("Enlight 2.0 - Security & Access Control", () => {
       "/api/admin/admissions",
       "/api/admin/fees",
       "/api/admin/scholarships/admit-card/00000000-0000-0000-0000-000000000000",
+      "/api/admin/scholarships/proof?file=upi-test.png",
     ];
     for (const ep of protectedEndpoints) {
       const res = await request.get(ep);
@@ -203,9 +204,11 @@ test.describe("Enlight 2.0 - Admin Workflows, Admit Card & Senior Secondary Stre
 
 test.describe("Enlight 2.0 - Responsive Layout Verification", () => {
   const viewports = [
+    { name: "small-mobile", width: 320, height: 568 },
     { name: "mobile", width: 375, height: 812 },
     { name: "tablet", width: 768, height: 1024 },
     { name: "laptop", width: 1024, height: 768 },
+    { name: "hd-laptop", width: 1280, height: 800 },
     { name: "desktop", width: 1440, height: 900 },
     { name: "large-desktop", width: 1920, height: 1080 },
   ];

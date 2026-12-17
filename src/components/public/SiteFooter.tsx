@@ -1,14 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import type { InstitutionSettings, WebsiteSocialLinks } from "@/lib/types";
+import type { Batch, InstitutionSettings, WebsiteSocialLinks } from "@/lib/types";
+import { formatTime12h } from "@/lib/utils";
 
 interface SiteFooterProps {
   institution: InstitutionSettings;
+  batches?: Batch[];
   social?: WebsiteSocialLinks;
 }
 
-export function SiteFooter({ institution, social }: SiteFooterProps) {
+export function SiteFooter({ institution, batches = [], social }: SiteFooterProps) {
   return (
     <footer className="bg-navy text-slate-200 border-t-4 border-enlight-gold">
       {/* Top Institutional Action Strip */}
@@ -72,7 +74,14 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
                 <Clock className="w-3.5 h-3.5" />
                 <span>Batch Hours</span>
               </p>
-              <p>Morning: 7:00 AM – 9:00 AM &nbsp;|&nbsp; Evening: 3:00 PM – 5:00 PM</p>
+              <p>
+                {batches.length > 0
+                  ? batches
+                      .slice(0, 2)
+                      .map((b) => `${formatTime12h(b.start_time)} – ${formatTime12h(b.end_time)}`)
+                      .join("  |  ")
+                  : "Schedule available on Academics page"}
+              </p>
             </div>
             {(social?.facebookUrl || social?.instagramUrl) && (
               <div className="flex gap-5 mt-5 text-xs">

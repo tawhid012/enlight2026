@@ -69,8 +69,9 @@ export const scholarshipApplicationSchema = z.object({
   payment_screenshot_url: z
     .string()
     .trim()
-    .min(1, "Payment screenshot upload is required")
-    .max(500),
+    .max(500)
+    .optional()
+    .or(z.literal("")),
   guardian_consent: z
     .boolean()
     .refine((v) => v === true, {

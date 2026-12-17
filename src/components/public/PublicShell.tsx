@@ -14,7 +14,11 @@ export async function PublicShell({ children }: { children: ReactNode }) {
         latestAnnouncement={latestAnnouncement}
       />
       <main className="flex-1">{children}</main>
-      <SiteFooter institution={data.institution} social={data.content.social} />
+      <SiteFooter
+        institution={data.institution}
+        batches={data.batches}
+        social={data.content.social}
+      />
     </div>
   );
 }

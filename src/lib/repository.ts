@@ -206,6 +206,9 @@ export async function submitPublicAdmission(input: {
 
   if (!useSupabase()) {
     const db = readLocalDb();
+    if (!input.is_walk_in && !db.website_content.admissions_status.isOpen) {
+      throw new Error("Online admissions are currently closed.");
+    }
     const now = new Date().toISOString();
     const app: AdmissionApplication = {
       id: crypto.randomUUID(),
@@ -235,6 +238,16 @@ export async function submitPublicAdmission(input: {
   }
 
   const supabase = createServiceRoleClient()!;
+  if (!input.is_walk_in) {
+    const { data: admStatus } = await supabase
+      .from("website_content")
+      .select("content")
+      .eq("section_key", "admissions_status")
+      .single();
+    if (admStatus?.content && (admStatus.content as { isOpen?: boolean }).isOpen === false) {
+      throw new Error("Online admissions are currently closed.");
+    }
+  }
   const { data, error } = await supabase
     .from("admission_applications")
     .insert({
@@ -271,7 +284,7 @@ export async function submitPublicScholarshipApplication(input: {
   guardian_email?: string;
   address?: string;
   upi_transaction_ref?: string;
-  payment_screenshot_url: string;
+  payment_screenshot_url?: string;
   guardian_consent: boolean;
   is_walk_in?: boolean;
 }): Promise<ScholarshipApplication> {
@@ -292,6 +305,9 @@ export async function submitPublicScholarshipApplication(input: {
       new Date(exam.registration_deadline).getTime() < Date.now()
     ) {
       throw new Error("Registration deadline has passed.");
+    }
+    if (exam.registration_fee_paise > 0 && !input.payment_screenshot_url) {
+      throw new Error("Payment screenshot upload is required for this examination.");
     }
     const duplicate = db.scholarship_applications.find(
       (a) =>
@@ -322,8 +338,8 @@ export async function submitPublicScholarshipApplication(input: {
       guardian_email: input.guardian_email || null,
       address: input.address || null,
       upi_transaction_ref: input.upi_transaction_ref || "",
-      payment_screenshot_url: input.payment_screenshot_url,
-      payment_status: "pending_verification",
+      payment_screenshot_url: input.payment_screenshot_url || "",
+      payment_status: exam.registration_fee_paise === 0 ? "verified" : "pending_verification",
       payment_verified_by: null,
       payment_verified_at: null,
       admit_card_number: null,
@@ -357,6 +373,9 @@ export async function submitPublicScholarshipApplication(input: {
   ) {
     throw new Error("Registration deadline has passed.");
   }
+  if (exam.registration_fee_paise > 0 && !input.payment_screenshot_url) {
+    throw new Error("Payment screenshot upload is required for this examination.");
+  }
 
   const { data, error } = await supabase
     .from("scholarship_applications")
@@ -373,8 +392,8 @@ export async function submitPublicScholarshipApplication(input: {
       guardian_email: input.guardian_email || null,
       address: input.address || null,
       upi_transaction_ref: input.upi_transaction_ref || "",
-      payment_screenshot_url: input.payment_screenshot_url,
-      payment_status: "pending_verification",
+      payment_screenshot_url: input.payment_screenshot_url || "",
+      payment_status: exam.registration_fee_paise === 0 ? "verified" : "pending_verification",
       guardian_consent: input.guardian_consent,
       status: "submitted",
       is_walk_in: Boolean(input.is_walk_in),

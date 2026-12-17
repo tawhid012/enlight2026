@@ -27,6 +27,9 @@ export function AnnouncementsWebsiteModule({
   const [admissionsStatus, setAdmissionsStatus] = useState({
     ...data.website_content.admissions_status,
   });
+  const [director, setDirector] = useState({ ...data.website_content.director });
+  const [social, setSocial] = useState({ ...data.website_content.social });
+  const [seo, setSeo] = useState({ ...data.website_content.seo });
   const [saving, setSaving] = useState(false);
 
   const handleCreateAnnouncement = async (e: React.FormEvent) => {
@@ -183,6 +186,62 @@ export function AnnouncementsWebsiteModule({
         <button type="button" onClick={() => saveSection("about", about)} className="px-4 py-2 rounded bg-navy text-white font-medium">
           Save About Content
         </button>
+      </div>
+
+      {/* Director, Social & SEO */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+        <div className="bg-white border border-surface-border rounded-lg p-6 space-y-4">
+          <h3 className="font-heading text-base font-semibold text-navy">Managing Director</h3>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-medium mb-1">Full Name</label>
+              <input value={director.name} onChange={(e) => setDirector({ ...director, name: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Designation</label>
+              <input value={director.designation} onChange={(e) => setDirector({ ...director, designation: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+            </div>
+          </div>
+          <div>
+            <label className="block font-medium mb-1">Biography</label>
+            <textarea rows={2} value={director.bio} onChange={(e) => setDirector({ ...director, bio: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+          </div>
+          <div>
+            <label className="block font-medium mb-1">Leadership Quote</label>
+            <input value={director.quote} onChange={(e) => setDirector({ ...director, quote: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+          </div>
+          <button type="button" onClick={() => saveSection("director", director)} className="px-4 py-2 rounded bg-navy text-white font-medium">
+            Save Director Info
+          </button>
+        </div>
+
+        <div className="bg-white border border-surface-border rounded-lg p-6 space-y-4">
+          <h3 className="font-heading text-base font-semibold text-navy">SEO &amp; Social Media Links</h3>
+          <div>
+            <label className="block font-medium mb-1">SEO Site Title</label>
+            <input value={seo.siteTitle} onChange={(e) => setSeo({ ...seo, siteTitle: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+          </div>
+          <div>
+            <label className="block font-medium mb-1">SEO Meta Description</label>
+            <textarea rows={2} value={seo.metaDescription} onChange={(e) => setSeo({ ...seo, metaDescription: e.target.value })} className="w-full px-3 py-2 rounded border border-surface-border" />
+          </div>
+          <button type="button" onClick={() => saveSection("seo", seo)} className="px-4 py-2 rounded bg-navy text-white font-medium">
+            Save SEO Metadata
+          </button>
+          <div className="pt-3 border-t border-surface-border grid grid-cols-2 gap-3">
+            <div>
+              <label className="block font-medium mb-1">Facebook URL</label>
+              <input value={social.facebookUrl} onChange={(e) => setSocial({ ...social, facebookUrl: e.target.value })} placeholder="https://facebook.com/..." className="w-full px-3 py-2 rounded border border-surface-border" />
+            </div>
+            <div>
+              <label className="block font-medium mb-1">Instagram URL</label>
+              <input value={social.instagramUrl} onChange={(e) => setSocial({ ...social, instagramUrl: e.target.value })} placeholder="https://instagram.com/..." className="w-full px-3 py-2 rounded border border-surface-border" />
+            </div>
+          </div>
+          <button type="button" onClick={() => saveSection("social", social)} className="px-4 py-2 rounded border border-surface-border text-navy font-medium">
+            Save Social Links
+          </button>
+        </div>
       </div>
     </div>
   );

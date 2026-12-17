@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { updateWebsiteContentSection } from "@/lib/admin-mutations";
 
@@ -10,6 +11,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "section_key and content required." }, { status: 400 });
     }
     await updateWebsiteContentSection(admin, body.section_key, body.content);
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {

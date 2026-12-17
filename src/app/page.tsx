@@ -141,8 +141,8 @@ export default async function HomePage() {
                   <span>{institution.phone_primary}</span>
                 </a>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-royal" />
-                  <span>Bhatirkupa Part One, Hailakandi</span>
+                  <MapPin className="w-3.5 h-3.5 text-royal shrink-0" />
+                  <span className="truncate max-w-xs">{institution.address}</span>
                 </span>
               </div>
             </div>
@@ -178,22 +178,16 @@ export default async function HomePage() {
                     </p>
 
                     <div className="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-xs text-left">
-                      <div className="bg-white/10 border border-white/15 rounded-lg px-3 py-2">
-                        <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold">
-                          Morning
-                        </span>
-                        <span className="text-xs font-semibold text-white whitespace-nowrap">
-                          7:00 – 9:00 AM
-                        </span>
-                      </div>
-                      <div className="bg-white/10 border border-white/15 rounded-lg px-3 py-2">
-                        <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold">
-                          Evening
-                        </span>
-                        <span className="text-xs font-semibold text-white whitespace-nowrap">
-                          3:00 – 5:00 PM
-                        </span>
-                      </div>
+                      {batches.slice(0, 2).map((b) => (
+                        <div key={b.id} className="bg-white/10 border border-white/15 rounded-lg px-3 py-2">
+                          <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold truncate">
+                            {b.name.split(" ")[0]}
+                          </span>
+                          <span className="text-xs font-semibold text-white whitespace-nowrap">
+                            {formatTime12h(b.start_time)} – {formatTime12h(b.end_time)}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

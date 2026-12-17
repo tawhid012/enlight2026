@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { updateInstitutionSettings } from "@/lib/admin-mutations";
 
@@ -7,6 +8,7 @@ export async function PATCH(req: NextRequest) {
     const admin = await requireAdmin();
     const body = await req.json();
     const settings = await updateInstitutionSettings(admin, body);
+    revalidatePath("/", "layout");
     return NextResponse.json({ institution_settings: settings });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
