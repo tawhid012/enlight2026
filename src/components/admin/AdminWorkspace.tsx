@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import type { AuthenticatedAdmin } from "@/lib/auth";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import { OverviewModule } from "./OverviewModule";
 import { StudentsModule } from "./StudentsModule";
 import { BatchesModule } from "./BatchesModule";
@@ -50,7 +50,7 @@ export interface AdminIntegrations {
 
 interface AdminWorkspaceProps {
   admin: AuthenticatedAdmin;
-  initialData: LocalDatabase;
+  initialData: AdminBundle;
   integrations: AdminIntegrations;
 }
 
@@ -76,7 +76,7 @@ export function AdminWorkspace({
 }: AdminWorkspaceProps) {
   const router = useRouter();
   const [activeModule, setActiveModule] = useState<AdminModuleKey>("overview");
-  const [data, setData] = useState<LocalDatabase>(initialData);
+  const [data, setData] = useState<AdminBundle>(initialData);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
 

@@ -1,12 +1,12 @@
 "use client";
 
 import { ArrowRight, BookOpen, CreditCard, Plus, Users } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import type { AdminModuleKey } from "./AdminWorkspace";
 import { currentBillingMonthIST, formatDateIST, formatINR } from "@/lib/utils";
 
 interface OverviewModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   onNavigate: (module: AdminModuleKey) => void;
 }
 

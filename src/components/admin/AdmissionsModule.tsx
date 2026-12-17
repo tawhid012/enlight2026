@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { Check, Plus, Search, UserPlus, X } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import type { AdmissionApplication, AdmissionStatus } from "@/lib/types";
 import { formatDateIST, paiseFromRupees, rupeesFromPaise } from "@/lib/utils";
 
 interface AdmissionsModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bell, Download, ExternalLink, Plus, X } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import type { MonthlyFee } from "@/lib/types";
 import type { AdminIntegrations } from "./AdminWorkspace";
 import {
@@ -15,7 +15,7 @@ import {
 } from "@/lib/utils";
 
 interface FeesModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   integrations: AdminIntegrations;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;

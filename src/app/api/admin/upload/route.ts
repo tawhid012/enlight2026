@@ -1,10 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { createServiceRoleClient } from "@/lib/supabase/admin";
-import { isLocalTestMode, isSupabaseConfigured } from "@/lib/supabase/config";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
@@ -31,24 +28,16 @@ export async function POST(req: NextRequest) {
     const fileName = `poster-${crypto.randomUUID()}.${ext}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
 
-    if (isSupabaseConfigured()) {
-      const supabase = createServiceRoleClient()!;
-      const { error } = await supabase.storage
-        .from("public-media")
-        .upload(fileName, bytes, { contentType: file.type, upsert: false });
-      if (error) throw new Error(error.message);
-      const { data } = supabase.storage.from("public-media").getPublicUrl(fileName);
-      return NextResponse.json({ url: data.publicUrl });
+    const supabase = createServiceRoleClient();
+    if (!supabase) {
+      return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
     }
-
-    if (isLocalTestMode()) {
-      const uploadDir = path.join(process.cwd(), "public", "uploads");
-      if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-      fs.writeFileSync(path.join(uploadDir, fileName), bytes);
-      return NextResponse.json({ url: `/uploads/${fileName}` });
-    }
-
-    return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
+    const { error } = await supabase.storage
+      .from("public-media")
+      .upload(fileName, bytes, { contentType: file.type, upsert: false });
+    if (error) throw new Error(error.message);
+    const { data } = supabase.storage.from("public-media").getPublicUrl(fileName);
+    return NextResponse.json({ url: data.publicUrl });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

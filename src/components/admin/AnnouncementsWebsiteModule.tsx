@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import { formatDateIST } from "@/lib/utils";
 
 interface AnnouncementsWebsiteModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;
 }

@@ -1,9 +1,7 @@
-import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { createServiceRoleClient } from "@/lib/supabase/admin";
-import { isLocalTestMode, isSupabaseConfigured } from "@/lib/supabase/config";
 
 export async function GET(req: NextRequest) {
   try {
@@ -23,46 +21,24 @@ export async function GET(req: NextRequest) {
       ? "image/webp"
       : "image/jpeg";
 
-    if (isSupabaseConfigured()) {
-      const supabase = createServiceRoleClient()!;
-      const { data, error } = await supabase.storage
-        .from("private-documents")
-        .download(`proofs/${safeName}`);
-      if (error || !data) {
-        return NextResponse.json({ error: "Proof file not found." }, { status: 404 });
-      }
-      const buf = Buffer.from(await data.arrayBuffer());
-      return new NextResponse(buf, {
-        status: 200,
-        headers: {
-          "Content-Type": contentType,
-          "Cache-Control": "private, no-store",
-        },
-      });
+    const supabase = createServiceRoleClient();
+    if (!supabase) {
+      return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
     }
-
-    if (isLocalTestMode()) {
-      const filePath = path.join(
-        process.cwd(),
-        ".next",
-        "private-uploads",
-        "proofs",
-        safeName
-      );
-      if (!fs.existsSync(filePath)) {
-        return NextResponse.json({ error: "Proof file not found." }, { status: 404 });
-      }
-      const buf = fs.readFileSync(filePath);
-      return new NextResponse(buf, {
-        status: 200,
-        headers: {
-          "Content-Type": contentType,
-          "Cache-Control": "private, no-store",
-        },
-      });
+    const { data, error } = await supabase.storage
+      .from("private-documents")
+      .download(`proofs/${safeName}`);
+    if (error || !data) {
+      return NextResponse.json({ error: "Proof file not found." }, { status: 404 });
     }
-
-    return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
+    const buf = Buffer.from(await data.arrayBuffer());
+    return new NextResponse(buf, {
+      status: 200,
+      headers: {
+        "Content-Type": contentType,
+        "Cache-Control": "private, no-store",
+      },
+    });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { Download, Plus, Search, X } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import type { Student } from "@/lib/types";
 import { buildCsv, formatDateIST, formatINR, paiseFromRupees, rupeesFromPaise } from "@/lib/utils";
 
 interface StudentsModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;
 }

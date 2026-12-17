@@ -4,9 +4,8 @@ import { generateMonthlyFees, recordPayment } from "@/lib/admin-mutations";
 import { generateMonthlyFeesSchema, paymentRecordSchema } from "@/lib/validators";
 import { getAdminBundle } from "@/lib/repository";
 import { createRazorpayPaymentLink } from "@/lib/razorpay";
-import { isLocalTestMode, isRazorpayConfigured, isSupabaseConfigured } from "@/lib/supabase/config";
+import { isRazorpayConfigured } from "@/lib/supabase/config";
 import { createServiceRoleClient } from "@/lib/supabase/admin";
-import { readLocalDb, writeLocalDb } from "@/lib/local-db";
 
 export async function GET() {
   try {
@@ -85,24 +84,20 @@ export async function POST(req: NextRequest) {
         billingMonth: fee.billing_month,
       });
 
-      if (isSupabaseConfigured()) {
-        const supabase = createServiceRoleClient()!;
-        await supabase
-          .from("monthly_fees")
-          .update({
-            razorpay_payment_link_id: link.id,
-            razorpay_payment_link_url: link.short_url,
-          })
-          .eq("id", fee.id);
-      } else if (isLocalTestMode()) {
-        const db = readLocalDb();
-        const idx = db.monthly_fees.findIndex((f) => f.id === fee.id);
-        if (idx !== -1) {
-          db.monthly_fees[idx].razorpay_payment_link_id = link.id;
-          db.monthly_fees[idx].razorpay_payment_link_url = link.short_url;
-          writeLocalDb(db);
-        }
+      const supabase = createServiceRoleClient();
+      if (!supabase) {
+        return NextResponse.json(
+          { error: "Supabase server credentials are not configured." },
+          { status: 503 }
+        );
       }
+      await supabase
+        .from("monthly_fees")
+        .update({
+          razorpay_payment_link_id: link.id,
+          razorpay_payment_link_url: link.short_url,
+        })
+        .eq("id", fee.id);
 
       return NextResponse.json({ payment_link: link });
     }

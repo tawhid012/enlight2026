@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
-import { isSupabaseConfigured } from "./config";
+import { isServiceRoleConfigured } from "./config";
 
 export function createServiceRoleClient() {
-  if (!isSupabaseConfigured() || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!isServiceRoleConfigured()) {
     return null;
   }
   return createClient(

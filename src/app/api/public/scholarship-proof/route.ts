@@ -1,10 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { createServiceRoleClient } from "@/lib/supabase/admin";
-import { isLocalTestMode, isSupabaseConfigured } from "@/lib/supabase/config";
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024; // 5MB
@@ -39,28 +36,18 @@ export async function POST(req: NextRequest) {
     const baseName = `upi-${crypto.randomUUID()}.${ext}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
 
-    if (isSupabaseConfigured()) {
-      const supabase = createServiceRoleClient()!;
-      const storagePath = `proofs/${baseName}`;
-      const { error } = await supabase.storage
-        .from("private-documents")
-        .upload(storagePath, bytes, { contentType: file.type, upsert: false });
-      if (error) throw new Error(error.message);
-      return NextResponse.json({
-        url: `/api/admin/scholarships/proof?file=${encodeURIComponent(baseName)}`,
-      });
+    const supabase = createServiceRoleClient();
+    if (!supabase) {
+      return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
     }
-
-    if (isLocalTestMode()) {
-      const uploadDir = path.join(process.cwd(), ".next", "private-uploads", "proofs");
-      if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
-      fs.writeFileSync(path.join(uploadDir, baseName), bytes);
-      return NextResponse.json({
-        url: `/api/admin/scholarships/proof?file=${encodeURIComponent(baseName)}`,
-      });
-    }
-
-    return NextResponse.json({ error: "Storage not configured." }, { status: 503 });
+    const storagePath = `proofs/${baseName}`;
+    const { error } = await supabase.storage
+      .from("private-documents")
+      .upload(storagePath, bytes, { contentType: file.type, upsert: false });
+    if (error) throw new Error(error.message);
+    return NextResponse.json({
+      url: `/api/admin/scholarships/proof?file=${encodeURIComponent(baseName)}`,
+    });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Upload failed." },

@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import type { AuthenticatedAdmin } from "@/lib/auth";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import type { AdminIntegrations } from "./AdminWorkspace";
 import { paiseFromRupees, rupeesFromPaise } from "@/lib/utils";
 
 interface SettingsModuleProps {
   admin: AuthenticatedAdmin;
-  data: LocalDatabase;
+  data: AdminBundle;
   integrations: AdminIntegrations;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;

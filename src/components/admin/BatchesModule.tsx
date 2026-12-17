@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { Archive, Plus, X } from "lucide-react";
-import type { LocalDatabase } from "@/lib/local-db";
+import type { AdminBundle } from "@/lib/types";
 import { formatINR, formatTime12h, paiseFromRupees, rupeesFromPaise } from "@/lib/utils";
 
 interface BatchesModuleProps {
-  data: LocalDatabase;
+  data: AdminBundle;
   onRefresh: () => Promise<void>;
   onNotify: (type: "success" | "error", text: string) => void;
 }

@@ -1,18 +1,13 @@
 export function isSupabaseConfigured(): boolean {
-  const hasPublic = Boolean(
+  return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
       !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("your-project-ref")
   );
-  if (!hasPublic) return false;
-  if (typeof window === "undefined") {
-    return Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
-  }
-  return true;
 }
 
-export function isLocalTestMode(): boolean {
-  return process.env.ENLIGHT_LOCAL_TEST_MODE === "true";
+export function isServiceRoleConfigured(): boolean {
+  return Boolean(isSupabaseConfigured() && process.env.SUPABASE_SERVICE_ROLE_KEY);
 }
 
 export function isRazorpayConfigured(): boolean {

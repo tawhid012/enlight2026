@@ -345,3 +345,24 @@ export interface AuditLog {
   details: Record<string, unknown>;
   created_at: string;
 }
+
+export interface AdminBundle {
+  institution_settings: InstitutionSettings;
+  academic_programmes: AcademicProgramme[];
+  academic_streams: AcademicStream[];
+  stream_subjects: StreamSubjectMapping[];
+  subjects: Subject[];
+  batches: Batch[];
+  students: Student[];
+  admission_applications: AdmissionApplication[];
+  monthly_fees: MonthlyFee[];
+  payments: Payment[];
+  scholarship_exams: ScholarshipExam[];
+  scholarship_applications: ScholarshipApplication[];
+  scholarship_popup_settings: ScholarshipPopupSettings;
+  announcements: Announcement[];
+  website_content: WebsiteContentBundle;
+  reminder_settings: ReminderSettings;
+  communication_logs: CommunicationLog[];
+  audit_logs: AuditLog[];
+}

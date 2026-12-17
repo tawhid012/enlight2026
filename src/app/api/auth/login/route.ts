@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/admin";
-import { isLocalTestMode, isSupabaseConfigured } from "@/lib/supabase/config";
-import { LOCAL_ADMIN_COOKIE_NAME, signLocalAdminToken } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
@@ -42,14 +41,19 @@ export async function POST(req: NextRequest) {
       }
 
       const adminClient = createServiceRoleClient();
-      const { data: profile } = adminClient
-        ? await adminClient
-            .from("admin_profiles")
-            .select("id, email, full_name, role, is_active")
-            .eq("id", data.user.id)
-            .eq("is_active", true)
-            .single()
-        : { data: null };
+      if (!adminClient) {
+        await supabase.auth.signOut();
+        return NextResponse.json(
+          { error: "Server configuration incomplete: SUPABASE_SERVICE_ROLE_KEY is missing." },
+          { status: 503 }
+        );
+      }
+      const { data: profile } = await adminClient
+        .from("admin_profiles")
+        .select("id, email, full_name, role, is_active")
+        .eq("id", data.user.id)
+        .eq("is_active", true)
+        .single();
 
       if (!profile) {
         await supabase.auth.signOut();
@@ -60,34 +64,6 @@ export async function POST(req: NextRequest) {
       }
 
       return NextResponse.json({ admin: profile });
-    }
-
-    if (isLocalTestMode()) {
-      const expectedEmail = process.env.LOCAL_TEST_ADMIN_EMAIL || "admin@enlightcoaching.in";
-      const expectedPass = process.env.LOCAL_TEST_ADMIN_PASSWORD || "EnlightAdmin#2026";
-      if (
-        parsed.data.email.toLowerCase() !== expectedEmail.toLowerCase() ||
-        parsed.data.password !== expectedPass
-      ) {
-        return NextResponse.json({ error: "Invalid administrator credentials." }, { status: 401 });
-      }
-
-      const token = signLocalAdminToken(expectedEmail);
-      const res = NextResponse.json({
-        admin: {
-          id: "00000000-0000-4000-8000-000000000001",
-          email: expectedEmail,
-          full_name: "Enlight Administrator",
-          role: "super_admin",
-        },
-      });
-      res.cookies.set(LOCAL_ADMIN_COOKIE_NAME, token, {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 60 * 60 * 8,
-      });
-      return res;
     }
 
     return NextResponse.json(
