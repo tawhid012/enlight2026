@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Calendar,
   CheckCircle2,
   Clock,
   FileText,
@@ -140,16 +139,14 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Side: Custom Branded Graphic Composition (No stock portraits) */}
+            {/* Right Side: Custom Branded Graphic Composition */}
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-md sm:max-w-lg py-6 px-4">
-                {/* Decorative Yellow Accent Ring */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
                 />
 
-                {/* Main Royal Blue Organic Graphic Emblem */}
                 <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white p-8 sm:p-10 shadow-xl border-4 border-white">
                   <div className="flex flex-col items-center text-center">
                     <div className="w-20 h-20 rounded-full bg-white p-1.5 shadow-md mb-4 flex items-center justify-center">
@@ -193,7 +190,6 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                {/* Floating Campaign Callout Badge */}
                 {activeExam?.status === "registration_open" && (
                   <Link
                     href="/scholarship"
@@ -208,7 +204,6 @@ export default async function HomePage() {
                   </Link>
                 )}
 
-                {/* Floating Bottom-Left Pill */}
                 <div className="absolute bottom-2 left-2 sm:left-0 bg-navy text-white border-2 border-white rounded-full px-4 py-2 shadow-lg flex items-center gap-2 text-xs font-heading font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-enlight-gold" />
                   <span>CBSE &amp; ASSEB Focused</span>
@@ -219,16 +214,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. WELCOME & INSTITUTIONAL PHILOSOPHY */}
-      <section className="py-14 md:py-16 bg-surface-soft border-b border-surface-border">
-        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-heading font-bold uppercase tracking-widest text-royal">
+      {/* 2. WELCOME & INSTITUTIONAL PHILOSOPHY (Branded Pillar Cards) */}
+      <section className="relative py-16 md:py-20 bg-surface-soft border-b border-surface-border overflow-hidden">
+        <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-navy text-enlight-gold text-[11px] font-heading font-bold uppercase tracking-widest mb-3">
               Welcome to Enlight
             </span>
             <h2
-              className="font-heading font-bold text-navy mt-1.5"
-              style={{ fontSize: "clamp(1.65rem, 2.8vw, 2.2rem)" }}
+              className="font-heading font-extrabold text-navy"
+              style={{ fontSize: "clamp(1.75rem, 3vw, 2.35rem)" }}
             >
               {content.about.title}
             </h2>
@@ -237,21 +232,27 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {content.about.pillars.map((pillar, idx) => {
               const Icon = pillarIcons[idx % pillarIcons.length];
               return (
                 <div
                   key={pillar.title}
-                  className="bg-white rounded-xl border border-surface-border p-5 shadow-sm"
+                  className="relative bg-white rounded-2xl border border-surface-border p-6 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-royal-light text-royal flex items-center justify-center mb-3.5">
-                    <Icon className="w-5 h-5" />
+                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy via-royal to-enlight-gold" />
+                  <div className="flex items-center justify-between mb-4 pt-1">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-royal to-navy text-white flex items-center justify-center shadow-sm">
+                      <Icon className="w-5 h-5 text-enlight-gold" />
+                    </div>
+                    <span className="font-heading font-extrabold text-2xl text-navy/10">
+                      0{idx + 1}
+                    </span>
                   </div>
                   <h3 className="font-heading font-bold text-navy text-base">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-secondary mt-2 leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
@@ -262,15 +263,19 @@ export default async function HomePage() {
       </section>
 
       {/* 3. PURPOSE-BUILT ACADEMIC PROGRAMME CARDS (Classes VI - X) */}
-      <section id="academics" className="py-14 md:py-20 bg-white border-b border-surface-border">
-        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="academics" className="relative py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-dots-pattern opacity-20 pointer-events-none"
+        />
+        <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-heading font-bold uppercase tracking-widest text-royal">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-royal-light border border-blue-200 text-royal text-[11px] font-heading font-bold uppercase tracking-widest mb-3">
               Academic Programmes
             </span>
             <h2
-              className="font-heading font-bold text-navy mt-1.5"
-              style={{ fontSize: "clamp(1.75rem, 3vw, 2.35rem)" }}
+              className="font-heading font-extrabold text-navy"
+              style={{ fontSize: "clamp(1.75rem, 3vw, 2.4rem)" }}
             >
               Courses Offered (Classes VI–X)
             </h2>
@@ -289,32 +294,37 @@ export default async function HomePage() {
               return (
                 <article
                   key={prog.id}
-                  className="bg-white rounded-xl border border-surface-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden"
+                  className="group bg-white rounded-2xl border border-surface-border shadow-md hover:shadow-xl transition-all duration-200 flex flex-col justify-between overflow-hidden"
                 >
                   <div>
-                    {/* Royal Blue Card Header Band */}
-                    <div className="bg-navy px-5 py-3.5 flex items-center justify-between gap-2">
-                      <h3 className="font-heading font-bold text-white text-base tracking-wide uppercase">
-                        {prog.class_label}
-                      </h3>
+                    {/* Rich Royal Blue Gradient Header with Gold Class Medallion */}
+                    <div className="bg-gradient-to-r from-navy to-royal px-5 py-4 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="w-9 h-9 rounded-full bg-enlight-gold text-navy font-heading font-extrabold text-sm flex items-center justify-center shadow-sm">
+                          {prog.class_code}
+                        </span>
+                        <h3 className="font-heading font-bold text-white text-base tracking-wide uppercase">
+                          {prog.class_label}
+                        </h3>
+                      </div>
                       {isBoardClass && (
-                        <span className="px-2 py-0.5 rounded bg-enlight-gold text-navy text-[10px] font-heading font-bold uppercase tracking-wider">
-                          {prog.class_code === "X" ? "Board Prep" : "Board Foundation"}
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-enlight-gold text-[10px] font-heading font-bold uppercase tracking-wider">
+                          {prog.class_code === "X" ? "Board Prep" : "Foundation"}
                         </span>
                       )}
                     </div>
 
-                    <div className="p-5 sm:p-6">
+                    <div className="p-6">
                       <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-4">
                         {prog.description}
                       </p>
-                      <p className="text-[11px] font-heading font-bold uppercase tracking-wider text-royal mb-2">
+                      <p className="text-[11px] font-heading font-bold uppercase tracking-wider text-royal mb-2.5">
                         Core Subjects
                       </p>
                       <ul className="space-y-1.5 text-xs sm:text-sm text-ink-primary">
                         {progSubjects.map((sub) => (
                           <li key={sub.id} className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-enlight-gold-deep shrink-0" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-royal shrink-0" />
                             <span>{sub.name}</span>
                           </li>
                         ))}
@@ -322,33 +332,38 @@ export default async function HomePage() {
                     </div>
                   </div>
 
-                  <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+                  <div className="px-6 pb-6 pt-2">
                     <Link
                       href={`/admissions?class=${encodeURIComponent(prog.class_label)}`}
-                      className="w-full py-2.5 px-4 rounded-full bg-royal hover:bg-navy text-white text-xs sm:text-sm font-heading font-semibold text-center transition-colors"
+                      className="w-full py-2.5 px-4 rounded-full bg-royal group-hover:bg-navy text-white text-xs sm:text-sm font-heading font-bold text-center inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                     >
-                      Apply for {prog.class_label}
+                      <span>Apply for {prog.class_label}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </article>
               );
             })}
 
-            {/* Directory Explorer Card */}
-            <div className="bg-surface-soft rounded-xl border-2 border-dashed border-blue-200 p-6 flex flex-col justify-center items-center text-center">
-              <BookOpen className="w-8 h-8 text-royal mb-3" />
-              <h3 className="font-heading font-bold text-navy text-base">
-                Compare Subjects &amp; Batches
-              </h3>
-              <p className="text-xs text-ink-secondary mt-1.5 mb-5 max-w-xs">
-                View the interactive class-by-class syllabus overview and active batch schedules.
-              </p>
+            {/* Bespoke Royal Blue Directory Card */}
+            <div className="relative bg-gradient-to-br from-navy to-royal text-white rounded-2xl p-7 shadow-md flex flex-col justify-between overflow-hidden">
+              <div className="relative z-10">
+                <span className="inline-block px-3 py-1 rounded-full bg-enlight-gold text-navy text-[10px] font-heading font-bold uppercase tracking-wider mb-4">
+                  Full Syllabus View
+                </span>
+                <h3 className="font-heading font-extrabold text-xl text-white">
+                  Compare Subjects &amp; Batches
+                </h3>
+                <p className="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+                  Explore the interactive class-by-class curriculum directory and active batch schedules.
+                </p>
+              </div>
               <Link
                 href="/academics"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-surface-border hover:border-royal text-navy text-xs font-heading font-bold transition-colors"
+                className="relative z-10 mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-enlight-gold text-navy text-xs sm:text-sm font-heading font-bold transition-colors shadow-sm"
               >
                 <span>Open Academic Directory</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -356,17 +371,17 @@ export default async function HomePage() {
       </section>
 
       {/* 4. FLAGSHIP SCHOLARSHIP CAMPAIGN */}
-      <section className="py-14 md:py-20 bg-gradient-to-br from-navy via-navy to-royal text-white">
-        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-16 md:py-20 bg-gradient-to-br from-navy via-navy to-royal text-white overflow-hidden">
+        <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-enlight-gold text-navy text-xs font-heading font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-enlight-gold text-navy text-xs font-heading font-bold uppercase tracking-wider mb-4">
                 <Award className="w-3.5 h-3.5" />
                 <span>Flagship Scholarship Campaign</span>
               </div>
               <h2
                 className="font-heading font-extrabold text-white leading-tight"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.5rem)" }}
+                style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.65rem)" }}
               >
                 {activeExam ? activeExam.title : "Enlight Scholarship Examination"}
               </h2>
@@ -378,29 +393,29 @@ export default async function HomePage() {
 
               {activeExam && (
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-white/10 border border-white/15 rounded-lg p-3.5">
+                  <div className="bg-white/10 border border-white/15 rounded-xl p-4">
                     <span className="block text-[11px] uppercase tracking-wider text-enlight-gold font-bold">
                       Eligibility
                     </span>
-                    <span className="text-sm font-semibold text-white mt-0.5 block">
+                    <span className="text-sm font-semibold text-white mt-1 block">
                       {activeExam.eligible_classes}
                     </span>
                   </div>
-                  <div className="bg-white/10 border border-white/15 rounded-lg p-3.5">
+                  <div className="bg-white/10 border border-white/15 rounded-xl p-4">
                     <span className="block text-[11px] uppercase tracking-wider text-enlight-gold font-bold">
                       Status
                     </span>
-                    <span className="text-sm font-semibold text-white mt-0.5 block">
+                    <span className="text-sm font-semibold text-white mt-1 block">
                       {activeExam.status === "registration_open"
                         ? "Registration Open"
                         : "Registration Closed"}
                     </span>
                   </div>
-                  <div className="bg-white/10 border border-white/15 rounded-lg p-3.5">
+                  <div className="bg-white/10 border border-white/15 rounded-xl p-4">
                     <span className="block text-[11px] uppercase tracking-wider text-enlight-gold font-bold">
                       Deadline
                     </span>
-                    <span className="text-sm font-semibold text-white mt-0.5 block">
+                    <span className="text-sm font-semibold text-white mt-1 block">
                       {activeExam.registration_deadline
                         ? formatDateIST(activeExam.registration_deadline)
                         : "Announced by Centre"}
@@ -426,13 +441,19 @@ export default async function HomePage() {
 
             {popupSettings.poster_url && (
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="w-full max-w-xs bg-white p-2 rounded-xl shadow-2xl">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={popupSettings.poster_url}
-                    alt={activeExam?.title || "Enlight Scholarship Notice"}
-                    className="w-full h-auto object-contain rounded-lg"
+                <div className="relative w-full max-w-xs">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-2 rounded-2xl bg-enlight-gold/30 rotate-2"
                   />
+                  <div className="relative bg-white p-2 rounded-xl shadow-2xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={popupSettings.poster_url}
+                      alt={activeExam?.title || "Enlight Scholarship Notice"}
+                      className="w-full h-auto object-contain rounded-lg"
+                    />
+                  </div>
                 </div>
               </div>
             )}
@@ -440,20 +461,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. BATCH TIMINGS & SCHEDULE */}
-      <section id="timings" className="py-14 md:py-20 bg-surface-soft border-b border-surface-border">
+      {/* 5. BATCH TIMINGS & SCHEDULE (Signature Split Cards) */}
+      <section id="timings" className="py-16 md:py-20 bg-surface-soft border-b border-surface-border">
         <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-heading font-bold uppercase tracking-widest text-royal">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-navy text-enlight-gold text-[11px] font-heading font-bold uppercase tracking-widest mb-3">
               Daily Schedule
             </span>
             <h2
-              className="font-heading font-bold text-navy mt-1.5"
-              style={{ fontSize: "clamp(1.65rem, 2.8vw, 2.2rem)" }}
+              className="font-heading font-extrabold text-navy"
+              style={{ fontSize: "clamp(1.75rem, 3vw, 2.35rem)" }}
             >
               Class Timings &amp; Batches
             </h2>
-            <p className="text-sm text-ink-secondary mt-2">
+            <p className="text-sm sm:text-base text-ink-secondary mt-2">
               Convenient morning and evening batches designed around school hours.
             </p>
           </div>
@@ -464,29 +485,43 @@ export default async function HomePage() {
               return (
                 <div
                   key={batch.id}
-                  className="bg-white rounded-xl border border-surface-border shadow-sm overflow-hidden flex flex-col justify-between"
+                  className="bg-white rounded-2xl border border-surface-border shadow-md overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="bg-royal px-6 py-3.5 flex items-center justify-between text-white">
-                    <h3 className="font-heading font-bold text-base">
-                      {batch.name}
-                    </h3>
-                    <Clock className="w-4 h-4 text-enlight-gold shrink-0" />
-                  </div>
-                  <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <p className="font-heading font-extrabold text-2xl text-navy">
-                        {formatTime12h(batch.start_time)} – {formatTime12h(batch.end_time)}
-                      </p>
-                      <p className="text-xs text-ink-secondary mt-1">
-                        {prog?.class_label || "Classes VI–X"} • {batch.class_days.join(", ")}
-                      </p>
+                  <div className="bg-gradient-to-r from-navy to-royal px-6 py-4 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-2.5">
+                      <Clock className="w-5 h-5 text-enlight-gold shrink-0" />
+                      <h3 className="font-heading font-bold text-base">
+                        {batch.name}
+                      </h3>
                     </div>
-                    <Link
-                      href="/admissions"
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-navy hover:bg-royal text-white text-xs font-heading font-semibold transition-colors shrink-0"
-                    >
-                      Enquire
-                    </Link>
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-enlight-gold text-[11px] font-heading font-bold">
+                      {prog?.class_label || "Classes VI–X"}
+                    </span>
+                  </div>
+
+                  <div className="p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-block px-4 py-1.5 rounded-lg bg-enlight-gold-soft border border-enlight-gold font-heading font-extrabold text-xl sm:text-2xl text-navy">
+                        {formatTime12h(batch.start_time)} – {formatTime12h(batch.end_time)}
+                      </span>
+                      <Link
+                        href="/admissions"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-royal hover:bg-navy text-white text-xs font-heading font-bold transition-colors shrink-0"
+                      >
+                        <span>Enquire</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-surface-border">
+                      {batch.class_days.map((day) => (
+                        <span
+                          key={day}
+                          className="px-2.5 py-1 rounded bg-surface-soft border border-surface-border text-[11px] font-heading font-semibold text-navy"
+                        >
+                          {day}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               );
@@ -495,34 +530,48 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. MANAGING DIRECTOR LEADERSHIP */}
-      <section className="py-14 md:py-20 bg-white border-b border-surface-border">
-        <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-surface-soft rounded-2xl border border-surface-border p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* 6. MANAGING DIRECTOR LEADERSHIP (Layered Branded Showcase) */}
+      <section className="relative py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-dots-pattern opacity-20 pointer-events-none"
+        />
+        <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-surface-soft rounded-2xl border border-surface-border p-6 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center shadow-sm">
             <div className="md:col-span-4 flex justify-center">
-              <div className="w-60 sm:w-64 aspect-[4/5] rounded-xl overflow-hidden border-4 border-white shadow-md bg-white">
-                <Image
-                  src={content.director.photoUrl || "/images/director-murshidul.png"}
-                  alt={`${content.director.name}, ${content.director.designation} of Enlight Coaching Centre`}
-                  width={332}
-                  height={416}
-                  loading="eager"
-                  className="w-full h-full object-cover object-top"
+              <div className="relative w-60 sm:w-64">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-2.5 rounded-2xl bg-gradient-to-br from-royal to-navy -rotate-2"
                 />
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-2 -right-2 w-16 h-16 rounded-full bg-enlight-gold"
+                />
+                <div className="relative aspect-[4/5] rounded-xl overflow-hidden border-4 border-white shadow-lg bg-white">
+                  <Image
+                    src={content.director.photoUrl || "/images/director-murshidul.png"}
+                    alt={`${content.director.name}, ${content.director.designation} of Enlight Coaching Centre`}
+                    width={332}
+                    height={416}
+                    loading="eager"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
 
             <div className="md:col-span-8">
-              <span className="inline-block px-3 py-1 rounded-full bg-royal-light text-royal text-xs font-heading font-bold uppercase tracking-wider mb-3">
-                Leadership
+              <span className="inline-block px-3.5 py-1 rounded-full bg-navy text-enlight-gold text-xs font-heading font-bold uppercase tracking-wider mb-3">
+                Institutional Leadership
               </span>
               <h2
-                className="font-heading font-bold text-navy"
-                style={{ fontSize: "clamp(1.65rem, 2.8vw, 2.15rem)" }}
+                className="font-heading font-extrabold text-navy"
+                style={{ fontSize: "clamp(1.75rem, 3vw, 2.25rem)" }}
               >
                 {content.director.name}
               </h2>
-              <p className="text-sm font-heading font-semibold text-royal mt-0.5 mb-4">
+              <p className="text-sm font-heading font-bold text-royal mt-0.5 mb-4">
                 {content.director.designation}
               </p>
               <p className="text-sm sm:text-base text-ink-primary leading-relaxed mb-3">
@@ -532,7 +581,7 @@ export default async function HomePage() {
                 {content.director.vision}
               </p>
               {content.director.quote && (
-                <blockquote className="pl-4 border-l-4 border-enlight-gold text-sm sm:text-base font-medium italic text-navy">
+                <blockquote className="p-4 rounded-xl bg-white border-l-4 border-enlight-gold shadow-sm text-sm sm:text-base font-medium italic text-navy">
                   &ldquo;{content.director.quote}&rdquo;
                 </blockquote>
               )}
@@ -542,64 +591,67 @@ export default async function HomePage() {
       </section>
 
       {/* 7. ANNOUNCEMENTS & ADMISSIONS CTA */}
-      <section className="py-14 md:py-20 bg-surface-soft">
+      <section className="py-16 md:py-20 bg-surface-soft">
         <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Notice Board */}
-          <div className="lg:col-span-7 bg-white rounded-xl border border-surface-border shadow-sm p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-4 pb-4 border-b border-surface-border">
-              <h2 className="font-heading font-bold text-xl text-navy">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-surface-border shadow-md overflow-hidden">
+            <div className="bg-gradient-to-r from-navy to-royal px-6 py-4 flex items-center justify-between gap-4 text-white">
+              <h2 className="font-heading font-bold text-lg">
                 Latest Announcements
               </h2>
               <Link
                 href="/announcements"
-                className="text-xs font-heading font-bold text-royal hover:text-navy"
+                className="text-xs font-heading font-bold text-enlight-gold hover:underline"
               >
                 View All →
               </Link>
             </div>
-            {announcements.length === 0 ? (
-              <p className="py-6 text-sm text-ink-secondary">
-                No active announcements at this time.
-              </p>
-            ) : (
-              <div className="divide-y divide-surface-border">
-                {announcements.slice(0, 3).map((ann) => (
-                  <article key={ann.id} className="py-4 first:pt-4 last:pb-0">
-                    <div className="flex items-center gap-2 text-xs text-royal font-semibold mb-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      <time dateTime={ann.published_at}>
-                        {formatDateIST(ann.published_at)}
-                      </time>
-                    </div>
-                    <h3 className="font-heading font-bold text-base text-navy">
-                      {ann.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-ink-secondary mt-1 leading-relaxed">
-                      {ann.description}
-                    </p>
-                    {ann.attachment_url && (
-                      <a
-                        href={ann.attachment_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-royal underline"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>View Attachment</span>
-                      </a>
-                    )}
-                  </article>
-                ))}
-              </div>
-            )}
+            <div className="p-6">
+              {announcements.length === 0 ? (
+                <p className="py-4 text-sm text-ink-secondary">
+                  No active announcements at this time.
+                </p>
+              ) : (
+                <div className="divide-y divide-surface-border">
+                  {announcements.slice(0, 3).map((ann) => (
+                    <article key={ann.id} className="py-4 first:pt-0 last:pb-0 flex gap-4 items-start">
+                      <div className="px-2.5 py-1.5 rounded-lg bg-royal-light border border-blue-200 text-royal text-[11px] font-heading font-bold shrink-0 text-center">
+                        <time dateTime={ann.published_at}>
+                          {formatDateIST(ann.published_at)}
+                        </time>
+                      </div>
+                      <div>
+                        <h3 className="font-heading font-bold text-base text-navy">
+                          {ann.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-ink-secondary mt-1 leading-relaxed">
+                          {ann.description}
+                        </p>
+                        {ann.attachment_url && (
+                          <a
+                            href={ann.attachment_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-royal underline"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>View Attachment</span>
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Admissions & Contact Card */}
-          <div className="lg:col-span-5 bg-navy text-white rounded-xl p-6 sm:p-8 shadow-md">
+          <div className="lg:col-span-5 bg-gradient-to-br from-navy to-royal text-white rounded-2xl p-6 sm:p-8 shadow-lg">
             <span className="inline-block px-3 py-1 rounded-full bg-enlight-gold text-navy text-[11px] font-heading font-bold uppercase tracking-wider mb-4">
               Admissions Open
             </span>
-            <h2 className="font-heading font-bold text-2xl text-white">
+            <h2 className="font-heading font-extrabold text-2xl text-white">
               Ready to Enroll at Enlight?
             </h2>
             <p className="text-sm text-blue-100 mt-2.5 leading-relaxed">
@@ -623,7 +675,7 @@ export default async function HomePage() {
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link
                 href="/admissions"
-                className="flex-1 py-2.5 px-5 rounded-full bg-enlight-gold hover:bg-yellow-300 text-navy text-sm font-heading font-bold text-center transition-colors"
+                className="flex-1 py-2.5 px-5 rounded-full bg-enlight-gold hover:bg-yellow-300 text-navy text-sm font-heading font-bold text-center transition-colors shadow-sm"
               >
                 Apply Now
               </Link>
