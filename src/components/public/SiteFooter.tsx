@@ -10,29 +10,29 @@ interface SiteFooterProps {
 
 export function SiteFooter({ institution, social }: SiteFooterProps) {
   return (
-    <footer className="bg-navy text-slate-200 border-t border-navy-700">
-      <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="bg-navy text-slate-200 border-t-4 border-enlight-gold">
+      <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
-          {/* Institutional Brand */}
+          {/* Brand */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-3.5 mb-4">
               <Image
                 src={institution.logo_url || "/images/enlight-logo.png"}
                 alt={`${institution.institution_name} Logo`}
-                width={44}
-                height={44}
-                className="w-11 h-11 rounded object-cover bg-white border border-navy-700"
+                width={48}
+                height={48}
+                className="w-12 h-12 rounded-lg object-cover bg-white border border-navy-700"
               />
               <div>
-                <span className="block font-heading font-semibold text-white text-base tracking-tight">
+                <span className="block font-heading font-bold text-white text-base tracking-tight">
                   {institution.institution_name}
                 </span>
-                <span className="block text-[11px] uppercase tracking-[0.08em] text-slate-400">
-                  Classes VI–X • Hailakandi
+                <span className="block text-[11px] font-medium text-enlight-gold">
+                  Classes VI–X • Hailakandi, Assam
                 </span>
               </div>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+            <p className="text-sm text-blue-100/80 leading-relaxed max-w-sm">
               {institution.tagline}
             </p>
             {(social?.facebookUrl || social?.instagramUrl) && (
@@ -42,7 +42,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
                     href={social.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-300 hover:text-enlight-gold underline underline-offset-4 transition-colors"
+                    className="text-blue-100 hover:text-enlight-gold underline underline-offset-4 transition-colors"
                   >
                     Facebook
                   </a>
@@ -52,7 +52,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
                     href={social.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-300 hover:text-enlight-gold underline underline-offset-4 transition-colors"
+                    className="text-blue-100 hover:text-enlight-gold underline underline-offset-4 transition-colors"
                   >
                     Instagram
                   </a>
@@ -63,10 +63,10 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
           {/* Academic Navigation */}
           <div className="md:col-span-2">
-            <h3 className="font-heading font-semibold text-white text-xs uppercase tracking-[0.08em] mb-4">
+            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
               Academics
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-blue-100/80">
               <li>
                 <Link href="/academics" className="hover:text-white transition-colors">
                   Programmes (VI–X)
@@ -79,7 +79,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
               </li>
               <li>
                 <Link href="/academics#timings" className="hover:text-white transition-colors">
-                  Batch Schedule
+                  Batch Timings
                 </Link>
               </li>
               <li>
@@ -92,10 +92,10 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
 
           {/* Admissions & Notices */}
           <div className="md:col-span-3">
-            <h3 className="font-heading font-semibold text-white text-xs uppercase tracking-[0.08em] mb-4">
+            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
               Admissions &amp; Notices
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
+            <ul className="space-y-2.5 text-sm text-blue-100/80">
               <li>
                 <Link href="/admissions" className="hover:text-white transition-colors">
                   Apply for Admission
@@ -108,23 +108,23 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
               </li>
               <li>
                 <Link href="/announcements" className="hover:text-white transition-colors">
-                  Institutional Notices
+                  Announcements
                 </Link>
               </li>
               <li>
                 <Link href="/admin/login" className="hover:text-white transition-colors">
-                  Administrator Login
+                  Admin Portal
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Verified Contact */}
+          {/* Contact */}
           <div className="md:col-span-3">
-            <h3 className="font-heading font-semibold text-white text-xs uppercase tracking-[0.08em] mb-4">
+            <h3 className="font-heading font-bold text-white text-xs uppercase tracking-wider mb-4">
               Contact
             </h3>
-            <ul className="space-y-3 text-sm text-slate-300">
+            <ul className="space-y-3 text-sm text-blue-100/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-enlight-gold shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{institution.address}</span>
@@ -153,7 +153,7 @@ export function SiteFooter({ institution, social }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-navy-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-6 border-t border-navy-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/70">
           <p>
             © {new Date().getFullYear()} {institution.institution_name}. All rights reserved.
           </p>

@@ -23,18 +23,18 @@ export default async function AdmissionsPage({
 
   return (
     <PublicShell>
-      <section className="bg-surface-ivory border-b border-surface-border py-16 md:py-20">
+      <section className="bg-gradient-to-r from-navy to-royal text-white py-14 md:py-16">
         <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+          <span className="inline-block px-3 py-1 rounded-full bg-enlight-gold text-navy text-xs font-heading font-bold uppercase tracking-wider mb-3">
             {content.admissions_status.sessionLabel}
-          </p>
+          </span>
           <h1
-            className="font-editorial font-medium text-navy mt-2 leading-[1.15]"
-            style={{ fontSize: "clamp(2rem, 3.6vw, 2.85rem)" }}
+            className="font-heading font-extrabold text-white leading-tight"
+            style={{ fontSize: "clamp(2rem, 3.6vw, 2.75rem)" }}
           >
             Apply for Admission
           </h1>
-          <p className="text-base sm:text-[17px] text-ink-secondary mt-4 max-w-2xl leading-[1.7]">
+          <p className="text-base text-blue-100 mt-3 max-w-2xl leading-relaxed">
             {content.admissions_status.note}
           </p>
         </div>

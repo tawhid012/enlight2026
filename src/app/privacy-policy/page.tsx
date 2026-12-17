@@ -15,18 +15,18 @@ export default async function PrivacyPolicyPage() {
 
   return (
     <PublicShell>
-      <section className="bg-surface-ivory border-b border-surface-border py-16 md:py-20">
+      <section className="bg-gradient-to-r from-navy to-royal text-white py-14 md:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-heading font-semibold uppercase tracking-[0.12em] text-oxford">
+          <span className="inline-block px-3 py-1 rounded-full bg-enlight-gold text-navy text-xs font-heading font-bold uppercase tracking-wider mb-3">
             Legal &amp; Data Protection
-          </p>
+          </span>
           <h1
-            className="font-editorial font-medium text-navy mt-2"
-            style={{ fontSize: "clamp(2rem, 3.6vw, 2.75rem)" }}
+            className="font-heading font-extrabold text-white"
+            style={{ fontSize: "clamp(2rem, 3.6vw, 2.65rem)" }}
           >
             Privacy Policy
           </h1>
-          <p className="text-sm text-ink-secondary mt-3">
+          <p className="text-sm text-blue-100 mt-2">
             {institution.institution_name} • Hailakandi, Assam
           </p>
         </div>

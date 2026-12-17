@@ -4,14 +4,13 @@
 
 :root {
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-source-serif: "Source Serif 4", Georgia, serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: #182637;
+    color: #0F1E36;
     background-color: #ffffff;
   }
 
@@ -29,12 +28,17 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-manrope);
+    font-family: var(--font-jakarta);
     letter-spacing: -0.02em;
   }
 }
 
 .font-editorial {
-  font-family: var(--font-source-serif);
-  letter-spacing: -0.02em;
+  font-family: var(--font-jakarta);
+  letter-spacing: -0.025em;
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(rgba(20, 72, 166, 0.16) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
 }

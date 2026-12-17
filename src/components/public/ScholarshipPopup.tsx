@@ -100,20 +100,25 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md bg-white rounded-md border border-surface-border shadow-2xl overflow-hidden"
+        className="relative w-full max-w-md bg-white rounded-xl border border-surface-border shadow-2xl overflow-hidden"
       >
-        <div className="h-1 bg-enlight-gold w-full" />
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close scholarship notice"
-          className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded bg-white/95 text-ink-secondary hover:text-navy flex items-center justify-center border border-surface-border transition-colors"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="bg-navy px-5 py-3 flex items-center justify-between">
+          <div className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-enlight-gold">
+            <Award className="w-4 h-4" />
+            <span>Scholarship Notice</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close scholarship notice"
+            className="w-7 h-7 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
         {settings.poster_url && (
-          <div className="bg-surface-ivory border-b border-surface-border flex items-center justify-center max-h-60 overflow-hidden">
+          <div className="bg-surface-soft border-b border-surface-border flex items-center justify-center max-h-60 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={settings.poster_url}
@@ -123,14 +128,10 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
           </div>
         )}
 
-        <div className="p-6 sm:p-7">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-heading font-semibold uppercase tracking-[0.08em] text-oxford mb-2">
-            <Award className="w-3.5 h-3.5 text-enlight-gold" />
-            <span>Scholarship Announcement</span>
-          </div>
+        <div className="p-6">
           <h2
             id="scholarship-popup-title"
-            className="font-editorial text-2xl font-medium text-navy leading-snug mb-2"
+            className="font-heading text-xl font-bold text-navy leading-snug mb-2"
           >
             {settings.title}
           </h2>
@@ -140,10 +141,10 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
 
           {associatedExam?.registration_deadline && (
             <p className="text-xs text-ink-secondary flex items-center gap-1.5 mb-5">
-              <Calendar className="w-3.5 h-3.5 text-oxford" />
+              <Calendar className="w-3.5 h-3.5 text-royal" />
               <span>
                 Registration Deadline:{" "}
-                <strong className="text-navy font-medium">
+                <strong className="text-navy font-semibold">
                   {formatDateIST(associatedExam.registration_deadline)}
                 </strong>
               </span>
@@ -154,14 +155,14 @@ export function ScholarshipPopup({ settings, exams }: ScholarshipPopupProps) {
             <Link
               href="/scholarship"
               onClick={() => setOpen(false)}
-              className="w-full py-2.5 px-4 rounded bg-navy hover:bg-oxford text-white text-sm font-heading font-medium text-center transition-colors duration-200"
+              className="w-full py-2.5 px-4 rounded-full bg-royal hover:bg-navy text-white text-sm font-heading font-semibold text-center transition-colors duration-200"
             >
               {settings.cta_label || "Apply for Scholarship"}
             </Link>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="w-full py-2 px-4 rounded text-xs font-medium text-ink-secondary hover:text-navy hover:bg-surface-porcelain transition-colors"
+              className="w-full py-2 px-4 rounded-full text-xs font-medium text-ink-secondary hover:text-navy hover:bg-surface-soft transition-colors"
             >
               Skip for now
             </button>
