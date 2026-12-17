@@ -181,6 +181,18 @@ test.describe("Enlight 2.0 - Responsive Layout Verification", () => {
         await expect(page.getByRole("dialog", { name: "Mobile navigation" })).toBeVisible();
         await page.getByRole("button", { name: "Close navigation menu" }).click();
         await expect(page.getByRole("dialog", { name: "Mobile navigation" })).toBeHidden();
+
+        // Verify zero horizontal overflow across all internal public routes on mobile
+        const mobileRoutes = ["/about", "/academics", "/admissions", "/scholarship", "/announcements", "/contact", "/privacy-policy"];
+        for (const r of mobileRoutes) {
+          await page.goto(r);
+          const routeOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth
+          );
+          expect(routeOverflow, `Horizontal overflow on ${r} at 375px`).toBe(false);
+        }
+        await page.goto("/scholarship");
+        await page.screenshot({ path: "test-results/screenshots/scholarship-mobile-375px.png", fullPage: true });
       }
     });
   }

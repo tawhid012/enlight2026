@@ -110,7 +110,7 @@ export function AdmissionForm({
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded border border-surface-border text-sm bg-white text-ink-primary focus:outline-none focus:ring-2 focus:ring-oxford/20 focus:border-oxford transition-colors";
+    "w-full px-3.5 py-3 sm:py-2.5 rounded-xl border border-surface-border text-base sm:text-sm bg-white text-ink-primary focus:outline-none focus:ring-2 focus:ring-royal/25 focus:border-royal transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
