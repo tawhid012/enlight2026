@@ -32,44 +32,60 @@ export default async function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-14 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-sm sm:text-[15px] text-ink-secondary leading-[1.75]">
           <div>
-            <h2 className="font-heading text-lg font-semibold text-navy mb-2">
+            <h2 className="font-heading text-lg font-bold text-navy mb-2">
               1. Information We Collect
             </h2>
             <p>
-              When a parent or legal guardian submits an admission enquiry or scholarship registration, we collect only the necessary academic and contact details (student name, class, current school, guardian name, phone number, and optional email/address) with explicit guardian consent.
+              When a parent or legal guardian submits an admission enquiry or scholarship registration, we collect only the necessary academic and contact details—student full name, current class, applying class, current school, guardian name, guardian phone number, and optional email or residential address—with explicit guardian consent.
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-lg font-semibold text-navy mb-2">
-              2. Protection of Minor Student Records
+            <h2 className="font-heading text-lg font-bold text-navy mb-2">
+              2. How We Use Information
             </h2>
             <p>
-              Enlight Coaching Centre serves students in Classes VI–X. Student records, guardian phone numbers, and fee ledgers are strictly private and accessible only to authorized institution administrators. They are never published or shared with third parties for marketing.
+              Submitted information is used solely for academic administration: reviewing admission enquiries, organizing scholarship examinations, assigning batches, issuing official fee receipts, and sending consented fee due reminders to guardians.
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-lg font-semibold text-navy mb-2">
-              3. Fee Payments &amp; Financial Security
+            <h2 className="font-heading text-lg font-bold text-navy mb-2">
+              3. Protection of Minor Student Records
             </h2>
             <p>
-              Online fee payments, when enabled, are processed through Razorpay&apos;s secure payment infrastructure. Enlight Coaching Centre does not store debit card, credit card, or UPI PIN credentials.
+              Enlight Coaching Centre serves students in Classes VI–X. Student records, guardian phone numbers, and fee ledgers are strictly private, protected by server-side access controls and database Row Level Security, and accessible only to authorized institution administrators. Student data is never published publicly or sold to third parties.
             </p>
           </div>
           <div>
-            <h2 className="font-heading text-lg font-semibold text-navy mb-2">
-              4. Data Retention &amp; Deletion Requests
+            <h2 className="font-heading text-lg font-bold text-navy mb-2">
+              4. Fee Payments &amp; Financial Security
             </h2>
             <p>
-              Guardians may request correction or deletion of enquiry records by contacting the coaching centre office at{" "}
+              Online fee payments, when enabled, are processed through Razorpay&apos;s secure payment infrastructure and verified server-side. Enlight Coaching Centre never collects or stores debit card, credit card, or UPI PIN credentials.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-heading text-lg font-bold text-navy mb-2">
+              5. Data Retention, Correction &amp; Deletion
+            </h2>
+            <p>
+              Enquiry and enrollment records are retained only as long as necessary for institutional administration and financial recordkeeping. Parents or legal guardians may request access, correction, or deletion of enquiry records by contacting the coaching centre office at{" "}
               <a
                 href={`tel:${institution.phone_primary.replace(/\s+/g, "")}`}
-                className="text-oxford underline"
+                className="text-royal font-semibold underline"
               >
                 {institution.phone_primary}
               </a>
+              {institution.email ? (
+                <>
+                  {" "}or{" "}
+                  <a href={`mailto:${institution.email}`} className="text-royal font-semibold underline">
+                    {institution.email}
+                  </a>
+                </>
+              ) : null}
               .
             </p>
           </div>
