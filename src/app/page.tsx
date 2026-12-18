@@ -149,13 +149,13 @@ export default async function HomePage() {
 
             {/* Right Side: Custom Branded Graphic Composition */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md sm:max-w-lg pt-4 pb-7 px-1 sm:py-8 sm:px-4">
+              <div className="relative w-full max-w-md sm:max-w-lg py-8 px-3 sm:px-4">
                 <div
                   aria-hidden="true"
-                  className="hidden sm:block absolute inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
+                  className="absolute inset-3 sm:inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2"
                 />
 
-                <div className="relative rounded-3xl sm:rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-5 py-8 sm:p-10 shadow-xl border-2 sm:border-4 border-white">
+                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-6 py-9 sm:p-10 shadow-xl border-4 border-white">
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 shadow-md mb-3.5 sm:mb-4 flex items-center justify-center">
                       <Image
@@ -206,7 +206,7 @@ export default async function HomePage() {
                   </Link>
                 )}
 
-                <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-0 sm:left-0 inline-flex bg-navy text-white border-2 border-white rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-lg items-center gap-2 text-xs font-heading font-semibold">
+                <div className="absolute bottom-1 left-2 sm:bottom-0 sm:left-0 bg-navy text-white border-2 border-white rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-lg flex items-center gap-2 text-xs font-heading font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-enlight-gold shrink-0" />
                   <span>CBSE &amp; ASSEB Focused</span>
                 </div>
