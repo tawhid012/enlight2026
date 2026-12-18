@@ -98,9 +98,21 @@ async function fetchPublicSiteData(): Promise<{
 }> {
   const supabase = createServiceRoleClient() ?? createPublicAnonClient();
   if (!supabase) {
-    throw new Error(
-      "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
+    console.warn(
+      "Supabase is not configured. Returning empty public site state until NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set."
     );
+    return {
+      institution: EMPTY_INSTITUTION,
+      programmes: [],
+      streams: [],
+      streamSubjects: [],
+      subjects: [],
+      batches: [],
+      announcements: [],
+      scholarshipExams: [],
+      popupSettings: EMPTY_POPUP,
+      content: EMPTY_CONTENT,
+    };
   }
 
   const [
