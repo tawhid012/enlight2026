@@ -155,7 +155,7 @@ export default async function HomePage() {
                   className="absolute inset-3 sm:inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2"
                 />
 
-                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-6 py-9 sm:p-10 shadow-xl border-4 border-white">
+                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-7 pt-7 pb-11 sm:p-10 shadow-xl border-4 border-white">
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 shadow-md mb-3.5 sm:mb-4 flex items-center justify-center">
                       <Image
@@ -177,13 +177,13 @@ export default async function HomePage() {
                       Concept-Based Learning • Small Batches • Regular Assessments
                     </p>
 
-                    <div className="mt-5 grid grid-cols-2 gap-2.5 w-full max-w-xs text-left">
+                    <div className="mt-4 sm:mt-5 grid grid-cols-2 gap-2 sm:gap-2.5 w-full max-w-[250px] sm:max-w-xs text-left">
                       {batches.slice(0, 2).map((b) => (
-                        <div key={b.id} className="bg-white/10 border border-white/15 rounded-lg px-3 py-2">
-                          <span className="block text-[10px] uppercase tracking-wider text-enlight-gold font-bold truncate">
+                        <div key={b.id} className="bg-white/10 border border-white/15 rounded-lg px-2 py-1.5 sm:px-3 sm:py-2">
+                          <span className="block text-[9.5px] sm:text-[10px] uppercase tracking-wider text-enlight-gold font-bold truncate">
                             {b.name.split(" ")[0]}
                           </span>
-                          <span className="text-xs font-semibold text-white whitespace-nowrap">
+                          <span className="text-[10.5px] sm:text-xs font-semibold text-white whitespace-nowrap">
                             {formatTime12h(b.start_time)} – {formatTime12h(b.end_time)}
                           </span>
                         </div>
