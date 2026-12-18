@@ -217,9 +217,9 @@ export default async function HomePage() {
       </section>
 
       {/* 2. WELCOME & INSTITUTIONAL PHILOSOPHY (Branded Pillar Cards) */}
-      <section className="relative py-16 md:py-20 bg-surface-soft border-b border-surface-border overflow-hidden">
+      <section className="relative py-12 sm:py-16 md:py-20 bg-surface-soft border-b border-surface-border overflow-hidden">
         <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="inline-block px-3.5 py-1 rounded-full bg-navy text-enlight-gold text-[11px] font-heading font-bold uppercase tracking-widest mb-3">
               Welcome to Enlight
             </span>
@@ -234,13 +234,13 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {content.about.pillars.map((pillar, idx) => {
               const Icon = pillarIcons[idx % pillarIcons.length];
               return (
                 <div
                   key={pillar.title}
-                  className="relative bg-white rounded-2xl border border-surface-border p-6 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                  className="relative bg-white rounded-2xl border border-surface-border p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy via-royal to-enlight-gold" />
                   <div className="flex items-center justify-between mb-4 pt-1">
@@ -265,13 +265,13 @@ export default async function HomePage() {
       </section>
 
       {/* 3. PURPOSE-BUILT ACADEMIC PROGRAMME CARDS (Classes VI - X) */}
-      <section id="academics" className="relative py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
+      <section id="academics" className="relative py-12 sm:py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-dots-pattern opacity-20 pointer-events-none"
         />
         <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="inline-block px-3.5 py-1 rounded-full bg-royal-light border border-blue-200 text-royal text-[11px] font-heading font-bold uppercase tracking-widest mb-3">
               Academic Programmes
             </span>
@@ -326,18 +326,18 @@ export default async function HomePage() {
                       </span>
                     </div>
 
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-4">
                         {prog.description}
                       </p>
                       <p className="text-[11px] font-heading font-bold uppercase tracking-wider text-royal mb-2.5">
                         Core Subjects
                       </p>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-ink-primary">
+                      <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-3 gap-y-1.5 text-xs sm:text-sm text-ink-primary">
                         {progSubjects.map((sub) => (
-                          <li key={sub.id} className="flex items-center gap-2">
+                          <li key={sub.id} className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                             <CheckCircle2 className="w-3.5 h-3.5 text-royal shrink-0" />
-                            <span>{sub.name}</span>
+                            <span className="truncate">{sub.name}</span>
                           </li>
                         ))}
                       </ul>
@@ -614,15 +614,15 @@ export default async function HomePage() {
       </section>
 
       {/* 6. MANAGING DIRECTOR LEADERSHIP (Layered Branded Showcase) */}
-      <section className="relative py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
+      <section className="relative py-12 sm:py-16 md:py-20 bg-white border-b border-surface-border overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-dots-pattern opacity-20 pointer-events-none"
         />
         <div className="relative max-w-institutional mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-surface-soft rounded-2xl border border-surface-border p-6 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center shadow-sm">
+          <div className="bg-surface-soft rounded-2xl border border-surface-border p-5 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center shadow-sm">
             <div className="md:col-span-4 flex justify-center">
-              <div className="relative w-60 sm:w-64">
+              <div className="relative w-48 sm:w-64">
                 <div
                   aria-hidden="true"
                   className="absolute -inset-2.5 rounded-2xl bg-gradient-to-br from-royal to-navy -rotate-2"

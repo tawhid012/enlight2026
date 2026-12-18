@@ -76,7 +76,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
       </div>
 
       {/* Main Institutional Navigation Bar */}
-      <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-institutional mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
         <Link href="/" className="flex items-center gap-3.5 group shrink-0">
           <div className="p-0.5 rounded-xl bg-gradient-to-br from-royal to-enlight-gold shadow-sm">
             <Image
@@ -161,22 +161,31 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
             className="fixed inset-0 bg-navy-900/60"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-white shadow-2xl flex flex-col justify-between p-6">
+          <div className="fixed inset-y-0 right-0 w-full max-w-[300px] bg-white shadow-2xl flex flex-col justify-between p-5 overflow-y-auto">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-surface-border">
-                <span className="font-heading font-bold text-navy text-base">
-                  Navigation
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <Image
+                    src={institution.logo_url || "/images/enlight-logo.png"}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="w-8 h-8 rounded-lg object-cover border border-surface-border"
+                  />
+                  <span className="font-heading font-bold text-navy text-sm">
+                    Menu
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-surface-border text-ink-secondary hover:text-navy"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-surface-border text-ink-secondary hover:text-navy active:scale-95 transition-transform"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="mt-5 flex flex-col gap-1.5" aria-label="Mobile">
+              <nav className="mt-4 flex flex-col gap-1" aria-label="Mobile">
                 {[...NAV_LINKS, { href: "/announcements", label: "Announcements" }].map(
                   (link) => {
                     const active =
@@ -187,7 +196,7 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
                       <Link
                         key={link.href}
                         href={link.href}
-                        className={`px-4 py-2.5 rounded-lg text-sm font-heading font-semibold transition-colors ${
+                        className={`px-4 py-3 rounded-xl text-[15px] font-heading font-semibold transition-all active:scale-[0.99] ${
                           active
                             ? "bg-royal-light text-royal border-l-4 border-enlight-gold"
                             : "text-ink-primary hover:bg-surface-soft"
@@ -201,18 +210,20 @@ export function SiteHeader({ institution, latestAnnouncement }: SiteHeaderProps)
               </nav>
             </div>
 
-            <div className="pt-6 border-t border-surface-border space-y-3">
+            <div className="pt-5 border-t border-surface-border space-y-2.5">
               <Link
                 href="/admissions"
-                className="block w-full text-center px-4 py-2.5 rounded-full bg-gradient-to-r from-royal to-navy text-white text-sm font-heading font-bold"
+                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-full bg-gradient-to-r from-royal to-navy text-white text-sm font-heading font-bold shadow-sm active:scale-[0.98] transition-transform"
               >
-                Enroll Now
+                <span>Enroll Now</span>
+                <ArrowRight className="w-4 h-4 text-enlight-gold" />
               </Link>
               <a
                 href={`tel:${institution.phone_primary.replace(/\s+/g, "")}`}
-                className="block w-full text-center px-4 py-2.5 rounded-full border border-surface-border text-navy text-sm font-heading font-semibold hover:bg-surface-soft transition-colors"
+                className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-full border border-surface-border text-navy text-sm font-heading font-semibold hover:bg-surface-soft active:scale-[0.98] transition-all"
               >
-                Call {institution.phone_primary}
+                <Phone className="w-4 h-4 text-royal" />
+                <span>Call {institution.phone_primary}</span>
               </a>
             </div>
           </div>
