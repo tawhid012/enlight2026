@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, CheckCircle2, ShieldCheck, Target, Users } from "
 import { PublicShell } from "@/components/public/PublicShell";
 import { getPublicSiteData } from "@/lib/repository";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "About Us",

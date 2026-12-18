@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
+import { unstable_cache } from "next/cache";
 import { createServiceRoleClient } from "./supabase/admin";
-import { createServerSupabaseClient } from "./supabase/server";
+import { createPublicAnonClient } from "./supabase/public";
 import type {
   AcademicProgramme,
   AcademicStream,
@@ -83,7 +84,7 @@ function requireServiceClient() {
 // =============================================================================
 // PUBLIC READS (Directly from Supabase via Service Role or Anon RLS)
 // =============================================================================
-export async function getPublicSiteData(): Promise<{
+async function fetchPublicSiteData(): Promise<{
   institution: InstitutionSettings;
   programmes: AcademicProgramme[];
   streams: AcademicStream[];
@@ -95,7 +96,7 @@ export async function getPublicSiteData(): Promise<{
   popupSettings: ScholarshipPopupSettings;
   content: WebsiteContentBundle;
 }> {
-  const supabase = createServiceRoleClient() ?? (await createServerSupabaseClient());
+  const supabase = createServiceRoleClient() ?? createPublicAnonClient();
   if (!supabase) {
     throw new Error(
       "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY."
@@ -222,6 +223,12 @@ export async function getPublicSiteData(): Promise<{
     },
   };
 }
+
+export const getPublicSiteData = unstable_cache(
+  fetchPublicSiteData,
+  ["public-site-data"],
+  { revalidate: 60, tags: ["public-site-data"] }
+);
 
 // =============================================================================
 // PUBLIC SUBMISSIONS (Controlled server-side endpoints)

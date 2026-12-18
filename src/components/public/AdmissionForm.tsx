@@ -288,7 +288,7 @@ export function AdmissionForm({
               onChange={(e) => setForm({ ...form, preferred_batch_id: e.target.value })}
               className={inputClass}
             >
-              <option value="">No preference / Discuss with centre</option>
+              <option value="">No preference (Discuss at centre)</option>
               {batches.map((b) => (
                 <option key={b.id} value={b.id}>
                   {b.name} ({formatTime12h(b.start_time)} – {formatTime12h(b.end_time)})

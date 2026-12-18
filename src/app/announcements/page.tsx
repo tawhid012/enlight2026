@@ -5,7 +5,7 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { getPublicSiteData } from "@/lib/repository";
 import { formatDateIST } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Announcements",

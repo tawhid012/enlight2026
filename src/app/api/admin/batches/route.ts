@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { createBatch, updateBatch } from "@/lib/admin-mutations";
 import { batchSchema } from "@/lib/validators";
@@ -42,6 +43,8 @@ export async function POST(req: NextRequest) {
       subject_ids: parsed.data.subject_ids ?? [],
     });
 
+    revalidateTag("public-site-data");
+    revalidatePath("/", "layout");
     return NextResponse.json({ batch }, { status: 201 });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {

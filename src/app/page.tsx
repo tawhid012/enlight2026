@@ -18,7 +18,7 @@ import { PublicShell } from "@/components/public/PublicShell";
 import { ScholarshipPopup } from "@/components/public/ScholarshipPopup";
 import { formatDateIST, formatTime12h } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function HomePage() {
   const data = await getPublicSiteData();
@@ -149,13 +149,13 @@ export default async function HomePage() {
 
             {/* Right Side: Custom Branded Graphic Composition */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md sm:max-w-lg py-10 sm:py-8 px-2 sm:px-4">
+              <div className="relative w-full max-w-md sm:max-w-lg pt-4 pb-7 px-1 sm:py-8 sm:px-4">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-4 inset-y-8 sm:inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
+                  className="hidden sm:block absolute inset-4 rounded-[42%_58%_54%_46%/46%_42%_58%_54%] bg-enlight-gold/85 translate-x-2 translate-y-2"
                 />
 
-                <div className="relative rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-6 py-10 sm:p-10 shadow-xl border-4 border-white">
+                <div className="relative rounded-3xl sm:rounded-[44%_56%_52%_48%/48%_44%_56%_52%] bg-gradient-to-br from-royal to-navy text-white px-5 py-8 sm:p-10 shadow-xl border-2 sm:border-4 border-white">
                   <div className="flex flex-col items-center text-center">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 shadow-md mb-3.5 sm:mb-4 flex items-center justify-center">
                       <Image
@@ -206,7 +206,7 @@ export default async function HomePage() {
                   </Link>
                 )}
 
-                <div className="absolute bottom-0 left-2 sm:left-0 bg-navy text-white border-2 border-white rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-lg flex items-center gap-2 text-xs font-heading font-semibold">
+                <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-0 sm:left-0 inline-flex bg-navy text-white border-2 border-white rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-lg items-center gap-2 text-xs font-heading font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-enlight-gold shrink-0" />
                   <span>CBSE &amp; ASSEB Focused</span>
                 </div>
@@ -524,12 +524,12 @@ export default async function HomePage() {
 
             {popupSettings.poster_url && (
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-xs">
+                <div className="relative w-full max-w-[280px] sm:max-w-xs mx-auto lg:mx-0">
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-2 rounded-2xl bg-enlight-gold/30 rotate-2"
+                    className="hidden sm:block absolute -inset-2 rounded-2xl bg-enlight-gold/30 rotate-2"
                   />
-                  <div className="relative bg-white p-2 rounded-xl shadow-2xl">
+                  <div className="relative bg-white p-1.5 sm:p-2 rounded-xl shadow-2xl">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={popupSettings.poster_url}
@@ -582,14 +582,14 @@ export default async function HomePage() {
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-4">
+                  <div className="p-5 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="inline-block px-4 py-1.5 rounded-lg bg-enlight-gold-soft border border-enlight-gold font-heading font-extrabold text-xl sm:text-2xl text-navy">
+                      <span className="inline-block px-3.5 py-1.5 rounded-lg bg-enlight-gold-soft border border-enlight-gold font-heading font-extrabold text-lg sm:text-2xl text-navy">
                         {formatTime12h(batch.start_time)} – {formatTime12h(batch.end_time)}
                       </span>
                       <Link
                         href="/admissions"
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-royal hover:bg-navy text-white text-xs font-heading font-bold transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-royal hover:bg-navy text-white text-xs font-heading font-bold transition-colors shrink-0"
                       >
                         <span>Enquire</span>
                         <ArrowRight className="w-3.5 h-3.5" />

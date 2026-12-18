@@ -6,7 +6,7 @@ import { AcademicDirectory } from "@/components/public/AcademicDirectory";
 import { getPublicSiteData } from "@/lib/repository";
 import { formatTime12h } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Academic Programmes",
@@ -102,7 +102,38 @@ export default async function AcademicsPage() {
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy mt-1 mb-6">
               Active Batch Timetable
             </h2>
-            <div className="border border-surface-border rounded-xl overflow-x-auto shadow-sm">
+            {/* Mobile Stacked Timetable Cards */}
+            <div className="md:hidden space-y-3">
+              {batches.map((b) => (
+                <div
+                  key={b.id}
+                  className="border border-surface-border rounded-xl bg-white p-4 shadow-sm space-y-2.5"
+                >
+                  <div className="font-heading font-bold text-navy text-sm">
+                    {b.name}
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-royal-light text-royal text-xs font-semibold">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>
+                      {formatTime12h(b.start_time)} – {formatTime12h(b.end_time)}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {b.class_days.map((day) => (
+                      <span
+                        key={day}
+                        className="px-2 py-0.5 rounded bg-surface-soft border border-surface-border text-[11px] font-medium text-ink-secondary"
+                      >
+                        {day}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Timetable Table */}
+            <div className="hidden md:block border border-surface-border rounded-xl overflow-x-auto shadow-sm">
               <table className="w-full text-left text-sm">
                 <thead className="bg-navy text-white text-xs font-heading uppercase tracking-wider">
                   <tr>

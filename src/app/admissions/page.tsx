@@ -5,7 +5,7 @@ import { AdmissionForm } from "@/components/public/AdmissionForm";
 import { getPublicSiteData } from "@/lib/repository";
 import { formatTime12h } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Admissions",

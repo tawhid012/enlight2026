@@ -57,7 +57,7 @@ export function AcademicDirectory({
       <div
         role="tablist"
         aria-label="Academic Classes"
-        className="flex flex-wrap border-b border-surface-border bg-surface-soft"
+        className="grid grid-cols-4 sm:flex sm:flex-wrap border-b border-surface-border bg-surface-soft"
       >
         {programmes.map((prog) => {
           const isSelected = prog.id === activeProgramme.id;
@@ -68,7 +68,7 @@ export function AcademicDirectory({
               role="tab"
               aria-selected={isSelected}
               onClick={() => setSelectedId(prog.id)}
-              className={`px-5 py-3.5 text-sm font-heading font-semibold transition-colors duration-150 border-b-2 ${
+              className={`px-2 py-3 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-heading font-semibold transition-colors duration-150 border-b-2 text-center ${
                 isSelected
                   ? "bg-white text-royal border-enlight-gold"
                   : "text-ink-secondary border-transparent hover:text-navy hover:bg-white/60"

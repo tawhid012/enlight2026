@@ -54,6 +54,7 @@ export function SiteFooter({ institution, batches = [], social }: SiteFooterProp
                   alt={`${institution.institution_name} Logo`}
                   width={52}
                   height={52}
+                  loading="eager"
                   className="w-12 h-12 rounded-[10px] object-cover bg-white"
                 />
               </div>

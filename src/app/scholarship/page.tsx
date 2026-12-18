@@ -5,7 +5,7 @@ import { ScholarshipForm } from "@/components/public/ScholarshipForm";
 import { getPublicSiteData } from "@/lib/repository";
 import { formatDateIST, formatDateTimeIST } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Scholarship Examination",

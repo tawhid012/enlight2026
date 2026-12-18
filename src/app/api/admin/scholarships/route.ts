@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import {
   updatePopupSettings,
@@ -44,6 +44,7 @@ export async function POST(req: NextRequest) {
       ...parsed.data,
       id: body.id,
     });
+    revalidateTag("public-site-data");
     revalidatePath("/", "layout");
     return NextResponse.json({ exam }, { status: 201 });
   } catch (err) {
@@ -71,7 +72,8 @@ export async function PATCH(req: NextRequest) {
         );
       }
       const settings = await updatePopupSettings(admin, parsed.data);
-      revalidatePath("/", "layout");
+      revalidateTag("public-site-data");
+    revalidatePath("/", "layout");
       return NextResponse.json({ popup_settings: settings });
     }
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { deleteAnnouncement, saveAnnouncement } from "@/lib/admin-mutations";
 import { announcementSchema } from "@/lib/validators";
@@ -19,6 +19,7 @@ export async function POST(req: NextRequest) {
       ...parsed.data,
       id: body.id,
     });
+    revalidateTag("public-site-data");
     revalidatePath("/", "layout");
     return NextResponse.json({ announcement }, { status: 201 });
   } catch (err) {
@@ -40,6 +41,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Announcement id required." }, { status: 400 });
     }
     await deleteAnnouncement(admin, id);
+    revalidateTag("public-site-data");
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch (err) {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import {
   createSubject,
@@ -20,6 +21,8 @@ export async function POST(req: NextRequest) {
         code: String(body.code).trim(),
         description: String(body.description ?? "").trim(),
       });
+      revalidateTag("public-site-data");
+      revalidatePath("/", "layout");
       return NextResponse.json({ subject }, { status: 201 });
     }
 
@@ -34,6 +37,8 @@ export async function POST(req: NextRequest) {
         description: String(body.description ?? "").trim(),
         is_active: Boolean(body.is_active),
       });
+      revalidateTag("public-site-data");
+      revalidatePath("/", "layout");
       return NextResponse.json({ stream });
     }
 
@@ -50,6 +55,8 @@ export async function POST(req: NextRequest) {
         body.programme_id,
         body.subject_ids
       );
+      revalidateTag("public-site-data");
+      revalidatePath("/", "layout");
       return NextResponse.json({ ok: true });
     }
 
