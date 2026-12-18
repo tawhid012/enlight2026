@@ -3,11 +3,15 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     color: #0F1E36;
     background-color: #ffffff;
-    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -23,14 +27,24 @@
     }
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-jakarta);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1448A6;
+    outline-offset: 2px;
   }
 }
 
 .font-editorial {
-  font-family: var(--font-jakarta);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   letter-spacing: -0.025em;
 }
 
