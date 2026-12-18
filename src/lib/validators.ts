@@ -125,7 +125,7 @@ export const generateMonthlyFeesSchema = z.object({
 export const scholarshipExamSchema = z.object({
   title: z.string().trim().min(3).max(160),
   slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/),
-  short_description: z.string().trim().min(5).max(500),
+  short_description: z.string().trim().min(5, "Description is too short.").max(2000, "Description must be 2000 characters or fewer."),
   eligible_classes: z.string().trim().min(2).max(120),
   registration_open_at: z.string().nullable().optional(),
   registration_deadline: z.string().nullable().optional(),
@@ -146,7 +146,7 @@ export const popupSettingsSchema = z.object({
   exam_id: z.string().nullable().optional(),
   poster_url: z.string().trim().max(500).default(""),
   title: z.string().trim().min(2).max(140),
-  description: z.string().trim().min(2).max(400),
+  description: z.string().trim().min(2).max(1000, "Popup description must be 1000 characters or fewer."),
   cta_label: z.string().trim().min(2).max(60),
   start_at: z.string().nullable().optional(),
   end_at: z.string().nullable().optional(),
